@@ -1163,6 +1163,13 @@
         flex-wrap: wrap;
       }
 
+      .summary-footer-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
       .summary-footer-note {
         font-size: 0.8125rem;
         color: var(--text-secondary);
@@ -1378,6 +1385,232 @@
         align-items: center;
         justify-content: flex-end;
         gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .modal-footer-split {
+        justify-content: space-between;
+      }
+
+      .modal-footer-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* Oefenrapport Modal (PDF & PNG voor Google Classroom) */
+      .report-modal-card {
+        max-width: 680px;
+      }
+
+      .report-badge-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 19px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background-color: rgba(37, 99, 235, 0.25);
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        color: var(--blue-300);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .report-badge-count:empty {
+        display: none;
+      }
+
+      .report-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 160px;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      @media (max-width: 520px) {
+        .report-form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .report-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .report-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .report-input {
+        width: 100%;
+        height: 38px;
+        padding: 0 12px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--slate-700);
+        background-color: var(--slate-950);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .report-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .report-input:focus {
+        border-color: var(--blue-500);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+      }
+
+      .report-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .report-stat-box {
+        background-color: var(--slate-800);
+        border: 1px solid var(--slate-700);
+        border-radius: var(--radius-md);
+        padding: 10px 12px;
+      }
+
+      .report-stat-val {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .report-stat-lbl {
+        margin: 2px 0 0;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+
+      .report-log-wrap {
+        max-height: 205px;
+        overflow-y: auto;
+        border: 1px solid var(--slate-700);
+        border-radius: var(--radius-md);
+        background-color: var(--slate-950);
+      }
+
+      .report-log-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+
+      .report-log-table th {
+        position: sticky;
+        top: 0;
+        background-color: var(--slate-800);
+        color: var(--text-secondary);
+        text-align: left;
+        padding: 7px 10px;
+        font-weight: 700;
+        border-bottom: 1px solid var(--slate-700);
+        white-space: nowrap;
+      }
+
+      .report-log-table td {
+        padding: 7px 10px;
+        border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+        color: var(--text-primary);
+        vertical-align: middle;
+      }
+
+      .report-log-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .report-mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--blue-300);
+      }
+
+      .report-pill-ok {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        background-color: rgba(16, 185, 129, 0.16);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        white-space: nowrap;
+      }
+
+      .report-pill-done {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        background-color: rgba(59, 130, 246, 0.16);
+        color: var(--blue-300);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        white-space: nowrap;
+      }
+
+      .report-empty-box {
+        padding: 18px 14px;
+        text-align: center;
+        border: 1px dashed var(--slate-700);
+        border-radius: var(--radius-md);
+        background-color: var(--slate-950);
+        color: var(--text-muted);
+        font-size: 0.84rem;
+      }
+
+      .report-success-box {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        background-color: rgba(6, 78, 59, 0.45);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        color: #a7f3d0;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+      }
+
+      .btn-ghost-danger {
+        background-color: transparent;
+        color: var(--text-muted);
+        border: 1px solid transparent;
+        padding: 7px 10px;
+        font-size: 0.78rem;
+      }
+
+      .btn-ghost-danger:hover {
+        background-color: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #fca5a5;
+      }
+
+      .btn-ghost-danger.is-confirming {
+        background-color: rgba(239, 68, 68, 0.18);
+        border-color: rgba(239, 68, 68, 0.55);
+        color: #fecaca;
       }
     </style>
   </head>
@@ -1428,6 +1661,16 @@
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
             </svg>
             Eigen opgave
+          </button>
+          <button type="button" class="btn btn-secondary" id="report-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            Oefenrapport
+            <span class="report-badge-count" id="report-btn-count"></span>
           </button>
           <button type="button" class="btn btn-primary" id="new-problem-btn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1510,6 +1753,71 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="custom-modal-cancel">Annuleren</button>
           <button type="button" class="btn btn-primary" id="custom-modal-submit">Start stappenplan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Oefenrapport downloaden als PDF of PNG voor Google Classroom -->
+    <div class="modal-overlay" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <div class="modal-card report-modal-card animate-in">
+        <div class="modal-header">
+          <h2 class="modal-title" id="report-modal-title">Oefenrapport voor Google Classroom</h2>
+          <button type="button" class="modal-close-btn" id="report-modal-close" aria-label="Venster sluiten">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc">
+            Vul je naam en klas in en download je oefenbewijs als <strong>PDF</strong> of <strong>PNG</strong>. Lever het bestand daarna in bij Google Classroom via <em>Toevoegen of maken → Bestand</em>.
+          </p>
+          <div class="report-form-grid">
+            <div class="report-field">
+              <label class="report-label" for="report-student-name">Naam leerling</label>
+              <input
+                type="text"
+                id="report-student-name"
+                class="report-input"
+                placeholder="Bijv. Lisa de Vries"
+                autocomplete="name"
+              />
+            </div>
+            <div class="report-field">
+              <label class="report-label" for="report-student-class">Klas</label>
+              <input
+                type="text"
+                id="report-student-class"
+                class="report-input"
+                placeholder="Bijv. 4K2"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+          <div id="report-preview-body"></div>
+          <div id="report-modal-feedback"></div>
+        </div>
+        <div class="modal-footer modal-footer-split">
+          <button type="button" class="btn btn-ghost-danger" id="report-clear-btn">Logboek wissen</button>
+          <div class="modal-footer-group">
+            <button type="button" class="btn btn-secondary" id="report-download-png">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              Download PNG
+            </button>
+            <button type="button" class="btn btn-primary" id="report-download-pdf">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download PDF
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -3278,6 +3586,8 @@
            ===================================================================== */
 
         const STORAGE_KEY = 'vmbo4_elektriciteit_solved_v1';
+        const STORAGE_LOG_KEY = 'vmbo4_elektriciteit_log_v1';
+        const STORAGE_STUDENT_KEY = 'vmbo4_elektriciteit_student_v1';
 
         const CATEGORIES = [
           { id: 'all', label: 'Alles door elkaar (Toetsmix)' },
@@ -3290,10 +3600,22 @@
           { id: 'conversions', label: 'Eenheden omrekenen' }
         ];
 
+        const FAMILY_LABELS = {
+          ohm: 'Wet van Ohm',
+          power: 'Elektrisch vermogen',
+          energyCost: 'Energiekosten (kWh)',
+          transformer: 'Transformator',
+          wire: 'Weerstand van een draad',
+          efficiency: 'Rendement',
+          custom: 'Eigen opgave'
+        };
+
         const state = {
           selectedCategory: 'all',
           problemIndexCounter: 0,
           solvedCount: loadSolvedCount(),
+          practiceLog: loadPracticeLog(),
+          problemStartedAt: Date.now(),
           deck: [],
           currentProblem: null,
           activeStep: 1, // 1..5, or 6 when summary is reached
@@ -3326,6 +3648,70 @@
           } catch (_) {
             // Ignore storage restrictions
           }
+        }
+
+        function loadPracticeLog() {
+          try {
+            const raw = localStorage.getItem(STORAGE_LOG_KEY);
+            const parsed = JSON.parse(raw || '[]');
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) {
+            return [];
+          }
+        }
+
+        function savePracticeLog(entries) {
+          try {
+            localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(entries));
+          } catch (_) {
+            // Ignore storage restrictions
+          }
+        }
+
+        function loadStudentInfo() {
+          try {
+            const raw = localStorage.getItem(STORAGE_STUDENT_KEY);
+            const parsed = JSON.parse(raw || '{}');
+            return {
+              name: typeof parsed.name === 'string' ? parsed.name : '',
+              klas: typeof parsed.klas === 'string' ? parsed.klas : ''
+            };
+          } catch (_) {
+            return { name: '', klas: '' };
+          }
+        }
+
+        function saveStudentInfo(name, klas) {
+          try {
+            localStorage.setItem(STORAGE_STUDENT_KEY, JSON.stringify({ name, klas }));
+          } catch (_) {
+            // Ignore storage restrictions
+          }
+        }
+
+        function recordCompletedProblem(prob) {
+          const now = new Date();
+          const pad2 = (n) => String(n).padStart(2, '0');
+          const timeStr = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+          const dateStr = `${pad2(now.getDate())}-${pad2(now.getMonth() + 1)}-${now.getFullYear()}`;
+          const attemptsByStep = [1, 2, 3, 4, 5].map((s) => state.attempts[s] || 0);
+          const wrongAttempts = attemptsByStep.reduce((acc, v) => acc + v, 0);
+          const durationSec = Math.max(1, Math.min(3600, Math.round((Date.now() - state.problemStartedAt) / 1000)));
+          const formulaObj = FORMULA_MAP[prob.formulaId];
+
+          state.practiceLog.push({
+            timestamp: now.toISOString(),
+            dateStr,
+            timeStr,
+            nr: prob.isCustom ? 'Eigen' : `#${prob.nr}`,
+            category: FAMILY_LABELS[prob.family] || (formulaObj ? formulaObj.group : 'Elektriciteit'),
+            formula: formulaObj ? formulaObj.text : '',
+            durationSec,
+            wrongAttempts,
+            attemptsByStep,
+            firstTry: wrongAttempts === 0
+          });
+          savePracticeLog(state.practiceLog);
         }
 
         function shuffle(arr) {
@@ -3387,6 +3773,7 @@
         function loadProblem(prob) {
           state.problemIndexCounter += 1;
           state.currentProblem = prob;
+          state.problemStartedAt = Date.now();
           state.activeStep = 1;
           state.attempts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
           state.feedback = { 1: null, 2: null, 3: null, 4: null, 5: null };
@@ -3789,6 +4176,7 @@
             state.activeStep = 6; // Summary screen!
             state.solvedCount += 1;
             saveSolvedCount(state.solvedCount);
+            recordCompletedProblem(prob);
             renderAll();
             return;
           }
@@ -4129,9 +4517,14 @@
 
               <div class="summary-footer">
                 <p class="summary-footer-note">Klaar voor de volgende berekening?</p>
-                <button type="button" class="btn btn-primary" id="summary-next-btn">
-                  Nieuwe opgave
-                </button>
+                <div class="summary-footer-actions">
+                  <button type="button" class="btn btn-secondary" id="summary-report-btn">
+                    Oefenrapport
+                  </button>
+                  <button type="button" class="btn btn-primary" id="summary-next-btn">
+                    Nieuwe opgave
+                  </button>
+                </div>
               </div>
             </article>
           `;
@@ -4144,6 +4537,8 @@
             container.innerHTML = renderSummaryScreen();
             const nextBtn = document.getElementById('summary-next-btn');
             if (nextBtn) nextBtn.addEventListener('click', nextProblem);
+            const repBtn = document.getElementById('summary-report-btn');
+            if (repBtn) repBtn.addEventListener('click', () => openReportModal());
             return;
           }
 
@@ -4282,6 +4677,10 @@
         function renderAll() {
           const prob = state.currentProblem;
           document.getElementById('solved-count').textContent = String(state.solvedCount);
+          const repCountEl = document.getElementById('report-btn-count');
+          if (repCountEl) {
+            repCountEl.textContent = state.practiceLog.length > 0 ? String(state.practiceLog.length) : '';
+          }
           document.getElementById('problem-number').textContent = prob.isCustom ? 'Eigen opgave' : `Opgave #${prob.nr}`;
           document.getElementById('problem-text').textContent = prob.text;
           document.getElementById('diagram-canvas').innerHTML = renderDiagramSVG(prob.diagram);
@@ -4998,12 +5397,710 @@
         }
 
         /* =====================================================================
-           11. INITIALISATIE
+           11. OEFENRAPPORT (DIRECT DOWNLOADBARE PDF & PNG VOOR GOOGLE CLASSROOM)
+               Volledig lokaal in de browser (geen server, geen externe scripts).
+           ===================================================================== */
+
+        let openReportModal = () => {};
+
+        function formatDurationShort(sec) {
+          const s = Math.max(0, Math.round(sec || 0));
+          if (s < 60) return `${s}s`;
+          const m = Math.floor(s / 60);
+          const rem = s % 60;
+          return `${m}m ${String(rem).padStart(2, '0')}s`;
+        }
+
+        function computeVerificationCode(name, klas, entries) {
+          const payload = `${name.trim().toLowerCase()}|${klas.trim().toLowerCase()}|${entries.length}|${entries
+            .map((e) => `${e.timestamp}:${e.nr}:${e.wrongAttempts}`)
+            .join(',')}`;
+          let h1 = 0x811c9dc5;
+          let h2 = 0x9e3779b9;
+          for (let i = 0; i < payload.length; i++) {
+            const c = payload.charCodeAt(i);
+            h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+            h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+          }
+          const part1 = h1.toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
+          const part2 = h2.toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
+          return `CHK-${part1}-${part2}`;
+        }
+
+        function slugifyFilename(str) {
+          return String(str || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 32);
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+          const rad = Math.min(r, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + rad, y);
+          ctx.arcTo(x + w, y, x + w, y + h, rad);
+          ctx.arcTo(x + w, y + h, x, y + h, rad);
+          ctx.arcTo(x, y + h, x, y, rad);
+          ctx.arcTo(x, y, x + w, y, rad);
+          ctx.closePath();
+        }
+
+        function truncateCanvasText(ctx, text, maxWidth) {
+          const str = String(text || '');
+          if (ctx.measureText(str).width <= maxWidth) return str;
+          let out = str;
+          while (out.length > 1 && ctx.measureText(out + '…').width > maxWidth) {
+            out = out.slice(0, -1);
+          }
+          return out + '…';
+        }
+
+        // Genereer haarscherpe A4-canvas(sen) voor zowel PNG als PDF
+        function renderReportCanvases(studentName, studentClass, entries, mode) {
+          const W = 1240; // A4 op 150 DPI
+          const A4_H = 1754;
+          const PAD = 64;
+          const INNER_W = W - PAD * 2;
+          const ROW_H = 44;
+
+          const total = entries.length;
+          const firstTryCount = entries.filter((e) => e.firstTry).length;
+          const firstTryPct = total > 0 ? Math.round((firstTryCount / total) * 100) : 0;
+          const totalWrong = entries.reduce((sum, e) => sum + (e.wrongAttempts || 0), 0);
+          const totalSec = entries.reduce((sum, e) => sum + (e.durationSec || 0), 0);
+          const avgSec = total > 0 ? Math.round(totalSec / total) : 0;
+
+          const catCounts = {};
+          entries.forEach((e) => {
+            catCounts[e.category] = (catCounts[e.category] || 0) + 1;
+          });
+          const catEntries = Object.entries(catCounts);
+
+          const now = new Date();
+          const pad2 = (n) => String(n).padStart(2, '0');
+          const reportDate = `${pad2(now.getDate())}-${pad2(now.getMonth() + 1)}-${now.getFullYear()}`;
+          const firstTime = entries.length > 0 ? entries[0].timeStr : `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+          const lastTime = entries.length > 0 ? entries[entries.length - 1].timeStr : firstTime;
+          const timeRange = firstTime === lastTime ? firstTime : `${firstTime} – ${lastTime}`;
+          const verifyCode = computeVerificationCode(studentName, studentClass, entries);
+
+          // Pagina-indeling: PDF = exact A4 meerpagina, PNG = één volledige pagina
+          const ROWS_PAGE_1 = 18;
+          const ROWS_CONT = 29;
+          const chunks = [];
+          if (mode === 'png') {
+            chunks.push({ rows: entries, startIdx: 0, isFirst: true });
+          } else {
+            chunks.push({ rows: entries.slice(0, ROWS_PAGE_1), startIdx: 0, isFirst: true });
+            let offset = ROWS_PAGE_1;
+            while (offset < entries.length) {
+              chunks.push({ rows: entries.slice(offset, offset + ROWS_CONT), startIdx: offset, isFirst: false });
+              offset += ROWS_CONT;
+            }
+          }
+
+          const totalPages = chunks.length;
+
+          return chunks.map((chunk, pageIdx) => {
+            const canvas = document.createElement('canvas');
+            const neededH =
+              mode === 'png'
+                ? Math.max(A4_H, 760 + Math.max(1, chunk.rows.length) * ROW_H + 140)
+                : A4_H;
+            canvas.width = W;
+            canvas.height = neededH;
+            const ctx = canvas.getContext('2d');
+
+            // Witte afdrukbare achtergrond
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, neededH);
+
+            // Bovenste donkerblauwe banner
+            const headerH = chunk.isFirst ? 156 : 104;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, W, headerH);
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(0, headerH - 6, W, 6);
+
+            // Blauw vierkant icoon linksboven
+            drawRoundedRect(ctx, PAD, chunk.isFirst ? 38 : 26, 48, 48, 12);
+            ctx.fillStyle = '#2563eb';
+            ctx.fill();
+            // Bliksem-icoon
+            ctx.beginPath();
+            ctx.moveTo(PAD + 27, (chunk.isFirst ? 38 : 26) + 10);
+            ctx.lineTo(PAD + 15, (chunk.isFirst ? 38 : 26) + 26);
+            ctx.lineTo(PAD + 24, (chunk.isFirst ? 38 : 26) + 26);
+            ctx.lineTo(PAD + 21, (chunk.isFirst ? 38 : 26) + 39);
+            ctx.lineTo(PAD + 34, (chunk.isFirst ? 38 : 26) + 22);
+            ctx.lineTo(PAD + 25, (chunk.isFirst ? 38 : 26) + 22);
+            ctx.closePath();
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 30px "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.fillText('Oefenrapport — Rekenen Nask1 Electriciteit', PAD + 66, chunk.isFirst ? 66 : 56);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '500 18px "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.fillText(
+              chunk.isFirst
+                ? 'Natuurkunde · vmbo 4 kader · Stappenplan oefenbewijs'
+                : `Vervolg overzicht — ${studentName} (${studentClass})`,
+              PAD + 66,
+              chunk.isFirst ? 98 : 82
+            );
+
+            // Rechtsboven: datum + verificatiecode
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '600 17px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillText(`Datum: ${reportDate}`, W - PAD, chunk.isFirst ? 62 : 52);
+            ctx.fillStyle = '#93c5fd';
+            ctx.font = '700 16px "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillText(verifyCode, W - PAD, chunk.isFirst ? 92 : 78);
+            ctx.textAlign = 'left';
+
+            let y = headerH + 34;
+
+            if (chunk.isFirst) {
+              // Leerlinggegevens blok
+              drawRoundedRect(ctx, PAD, y, INNER_W, 92, 12);
+              ctx.fillStyle = '#f8fafc';
+              ctx.fill();
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+
+              const metaCols = [
+                { label: 'LEERLING', value: studentName },
+                { label: 'KLAS', value: studentClass },
+                { label: 'TIJDSTIP', value: timeRange },
+                { label: 'ACTIEVE REKENTIJD', value: formatDurationShort(totalSec) }
+              ];
+              const colW = INNER_W / 4;
+              metaCols.forEach((col, i) => {
+                const cx = PAD + 22 + i * colW;
+                ctx.fillStyle = '#64748b';
+                ctx.font = '700 13px "DM Sans", sans-serif';
+                ctx.fillText(col.label, cx, y + 32);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 20px "DM Sans", sans-serif';
+                ctx.fillText(truncateCanvasText(ctx, col.value, colW - 30), cx, y + 65);
+              });
+
+              y += 116;
+
+              // 4 KPI-kaarten
+              const kpiGap = 18;
+              const kpiW = (INNER_W - kpiGap * 3) / 4;
+              const kpiH = 104;
+              const kpis = [
+                { label: 'Afgeronde opgaven', value: String(total), sub: 'volledig opgelost', color: '#2563eb' },
+                { label: 'In 1× zonder fouten', value: `${firstTryCount} (${firstTryPct}%)`, sub: `van ${total} opgaven`, color: '#059669' },
+                { label: 'Foutpogingen / hints', value: String(totalWrong), sub: 'totaal over stap 1–5', color: totalWrong > 0 ? '#d97706' : '#059669' },
+                { label: 'Gem. tijd per opgave', value: formatDurationShort(avgSec), sub: 'per uitwerking', color: '#334155' }
+              ];
+
+              kpis.forEach((k, i) => {
+                const kx = PAD + i * (kpiW + kpiGap);
+                drawRoundedRect(ctx, kx, y, kpiW, kpiH, 12);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Gekleurde bovenrand
+                ctx.fillStyle = k.color;
+                ctx.fillRect(kx + 16, y + 14, 34, 4);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 28px "IBM Plex Mono", ui-monospace, monospace';
+                ctx.fillText(k.value, kx + 16, y + 56);
+
+                ctx.fillStyle = '#475569';
+                ctx.font = '600 14px "DM Sans", sans-serif';
+                ctx.fillText(k.label, kx + 16, y + 84);
+              });
+
+              y += kpiH + 28;
+
+              // Overzicht per categorie
+              ctx.fillStyle = '#0f172a';
+              ctx.font = '700 18px "DM Sans", sans-serif';
+              ctx.fillText('Geoefende onderwerpen', PAD, y + 18);
+              y += 32;
+
+              let chipX = PAD;
+              let chipY = y;
+              ctx.font = '600 15px "DM Sans", sans-serif';
+              catEntries.forEach(([catName, cnt]) => {
+                const label = `${catName}: ${cnt}`;
+                const tw = ctx.measureText(label).width + 26;
+                if (chipX + tw > W - PAD) {
+                  chipX = PAD;
+                  chipY += 40;
+                }
+                drawRoundedRect(ctx, chipX, chipY, tw, 32, 8);
+                ctx.fillStyle = '#eff6ff';
+                ctx.fill();
+                ctx.strokeStyle = '#bfdbfe';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.fillStyle = '#1e40af';
+                ctx.fillText(label, chipX + 13, chipY + 21);
+                chipX += tw + 10;
+              });
+
+              y = chipY + 56;
+            }
+
+            // Tabelkop: Overzicht van gemaakte opgaven
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 18px "DM Sans", sans-serif';
+            ctx.fillText(
+              chunk.isFirst ? 'Overzicht van gemaakte opgaven' : 'Overzicht van gemaakte opgaven (vervolg)',
+              PAD,
+              y
+            );
+            y += 16;
+
+            // Tabelkolommen (totaal 1112 px)
+            const cols = [
+              { title: '#', x: PAD, w: 46 },
+              { title: 'Tijd', x: PAD + 46, w: 80 },
+              { title: 'Opgave', x: PAD + 126, w: 94 },
+              { title: 'Categorie', x: PAD + 220, w: 235 },
+              { title: 'Gebruikte formule', x: PAD + 455, w: 265 },
+              { title: 'Fouten (S1–S5)', x: PAD + 720, w: 158 },
+              { title: 'Duur', x: PAD + 878, w: 84 },
+              { title: 'Resultaat', x: PAD + 962, w: 150 }
+            ];
+
+            // Headerbalk tabel
+            drawRoundedRect(ctx, PAD, y, INNER_W, 40, 8);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '700 14px "DM Sans", sans-serif';
+            cols.forEach((c) => {
+              ctx.fillText(c.title, c.x + 10, y + 25);
+            });
+            y += 42;
+
+            // Tabelrijen
+            chunk.rows.forEach((row, rIdx) => {
+              const globalNum = chunk.startIdx + rIdx + 1;
+              ctx.fillStyle = rIdx % 2 === 0 ? '#ffffff' : '#f8fafc';
+              ctx.fillRect(PAD, y, INNER_W, ROW_H);
+              ctx.strokeStyle = '#e2e8f0';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(PAD, y + ROW_H);
+              ctx.lineTo(W - PAD, y + ROW_H);
+              ctx.stroke();
+
+              const ty = y + 27;
+              ctx.fillStyle = '#64748b';
+              ctx.font = '600 14px "IBM Plex Mono", ui-monospace, monospace';
+              ctx.fillText(String(globalNum), cols[0].x + 10, ty);
+              ctx.fillText(row.timeStr || '-', cols[1].x + 10, ty);
+
+              ctx.fillStyle = '#1d4ed8';
+              ctx.font = '700 14px "IBM Plex Mono", ui-monospace, monospace';
+              ctx.fillText(truncateCanvasText(ctx, row.nr, cols[2].w - 14), cols[2].x + 10, ty);
+
+              ctx.fillStyle = '#0f172a';
+              ctx.font = '600 14px "DM Sans", sans-serif';
+              ctx.fillText(truncateCanvasText(ctx, row.category, cols[3].w - 14), cols[3].x + 10, ty);
+
+              ctx.fillStyle = '#334155';
+              ctx.font = '500 13.5px "IBM Plex Mono", ui-monospace, monospace';
+              ctx.fillText(truncateCanvasText(ctx, row.formula, cols[4].w - 14), cols[4].x + 10, ty);
+
+              const stepStr = Array.isArray(row.attemptsByStep) ? row.attemptsByStep.join('-') : '0-0-0-0-0';
+              ctx.fillStyle = row.wrongAttempts > 0 ? '#b45309' : '#047857';
+              ctx.font = '600 13.5px "IBM Plex Mono", ui-monospace, monospace';
+              ctx.fillText(`${row.wrongAttempts} (${stepStr})`, cols[5].x + 10, ty);
+
+              ctx.fillStyle = '#475569';
+              ctx.font = '500 13.5px "IBM Plex Mono", ui-monospace, monospace';
+              ctx.fillText(formatDurationShort(row.durationSec), cols[6].x + 10, ty);
+
+              // Resultaat-badge
+              const badgeText = row.firstTry ? 'In 1× goed' : 'Opgelost';
+              drawRoundedRect(ctx, cols[7].x + 8, y + 9, 114, 26, 13);
+              ctx.fillStyle = row.firstTry ? '#ecfdf5' : '#eff6ff';
+              ctx.fill();
+              ctx.strokeStyle = row.firstTry ? '#a7f3d0' : '#bfdbfe';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = row.firstTry ? '#047857' : '#1d4ed8';
+              ctx.font = '700 13px "DM Sans", sans-serif';
+              ctx.fillText(badgeText, cols[7].x + 20, y + 27);
+
+              y += ROW_H;
+            });
+
+            // Legenda onder tabel
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 13px "DM Sans", sans-serif';
+            ctx.fillText(
+              'Toelichting kolom Fouten (S1–S5): aantal foutpogingen/hints per stap (1=Gevraagd, 2=Gegeven/omrekenen, 3=Formule, 4=Invullen, 5=Berekenen).',
+              PAD,
+              y + 26
+            );
+
+            // Voettekst onderaan pagina
+            const footY = neededH - 42;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(PAD, footY - 22);
+            ctx.lineTo(W - PAD, footY - 22);
+            ctx.stroke();
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 13.5px "DM Sans", sans-serif';
+            ctx.fillText(`Rekenen Nask1 Electriciteit · vmbo 4 kader · Controlecode: ${verifyCode}`, PAD, footY);
+            ctx.textAlign = 'right';
+            ctx.fillText(`Pagina ${pageIdx + 1} van ${totalPages}`, W - PAD, footY);
+            ctx.textAlign = 'left';
+
+            return canvas;
+          });
+        }
+
+        // Zuivere JavaScript PDF 1.4-builder (A4 meerpagina, geen externe bibliotheken nodig)
+        function buildPdfFromCanvases(canvases) {
+          const encoder = new TextEncoder();
+          const chunks = [];
+          let offset = 0;
+
+          const pushBytes = (uint8) => {
+            chunks.push(uint8);
+            offset += uint8.length;
+          };
+          const pushStr = (str) => pushBytes(encoder.encode(str));
+
+          const base64ToUint8 = (b64) => {
+            const bin = atob(b64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr;
+          };
+
+          const pages = canvases.map((cv) => {
+            const dataUrl = cv.toDataURL('image/jpeg', 0.94);
+            const b64 = dataUrl.split(',')[1];
+            return { width: cv.width, height: cv.height, jpeg: base64ToUint8(b64) };
+          });
+
+          const totalObjs = 2 + pages.length * 3;
+          const offsets = new Array(totalObjs + 1).fill(0);
+
+          // PDF-header (met binaire marker-regel)
+          pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+          // Object 1: Catalog
+          offsets[1] = offset;
+          pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+          // Object 2: Pages
+          const kidRefs = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+          offsets[2] = offset;
+          pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidRefs}] /Count ${pages.length} >>\nendobj\n`);
+
+          // A4 afmetingen in PDF-punten (595.28 x 841.89 pt)
+          const pageW = 595.28;
+          const pageH = 841.89;
+
+          pages.forEach((p, idx) => {
+            const pageObjId = 3 + idx * 3;
+            const imgObjId = pageObjId + 1;
+            const contentObjId = pageObjId + 2;
+
+            offsets[pageObjId] = offset;
+            pushStr(
+              `${pageObjId} 0 obj\n` +
+                `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] ` +
+                `/Resources << /XObject << /Im0 ${imgObjId} 0 R >> >> /Contents ${contentObjId} 0 R >>\n` +
+                `endobj\n`
+            );
+
+            offsets[imgObjId] = offset;
+            pushStr(
+              `${imgObjId} 0 obj\n` +
+                `<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} ` +
+                `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpeg.length} >>\n` +
+                `stream\n`
+            );
+            pushBytes(p.jpeg);
+            pushStr('\nendstream\nendobj\n');
+
+            const contentStream = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+            offsets[contentObjId] = offset;
+            pushStr(
+              `${contentObjId} 0 obj\n` +
+                `<< /Length ${contentStream.length} >>\n` +
+                `stream\n${contentStream}endstream\nendobj\n`
+            );
+          });
+
+          const xrefOffset = offset;
+          pushStr(`xref\n0 ${totalObjs + 1}\n`);
+          pushStr('0000000000 65535 f \n');
+          for (let i = 1; i <= totalObjs; i++) {
+            pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+          }
+          pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+          return new Blob(chunks, { type: 'application/pdf' });
+        }
+
+        function triggerBlobDownload(blob, filename) {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
+        }
+
+        function initReportModal() {
+          const openBtn = document.getElementById('report-btn');
+          const modal = document.getElementById('report-modal');
+          const closeBtn = document.getElementById('report-modal-close');
+          const nameInput = document.getElementById('report-student-name');
+          const classInput = document.getElementById('report-student-class');
+          const previewBody = document.getElementById('report-preview-body');
+          const feedbackBox = document.getElementById('report-modal-feedback');
+          const clearBtn = document.getElementById('report-clear-btn');
+          const pngBtn = document.getElementById('report-download-png');
+          const pdfBtn = document.getElementById('report-download-pdf');
+
+          let confirmClearArmed = false;
+
+          function resetClearBtn() {
+            confirmClearArmed = false;
+            clearBtn.classList.remove('is-confirming');
+            clearBtn.textContent = 'Logboek wissen';
+          }
+
+          function renderReportPreview() {
+            const entries = state.practiceLog;
+            const hasEntries = entries.length > 0;
+            clearBtn.style.visibility = hasEntries ? 'visible' : 'hidden';
+
+            if (!hasEntries) {
+              previewBody.innerHTML = `
+                <div class="report-empty-box">
+                  Je hebt nog geen opgaven afgerond in dit logboek. Los eerst minstens één opgave volledig op (stap 1 t/m 5) om een oefenrapport te downloaden.
+                </div>
+              `;
+              return;
+            }
+
+            const total = entries.length;
+            const firstTry = entries.filter((e) => e.firstTry).length;
+            const totalWrong = entries.reduce((sum, e) => sum + (e.wrongAttempts || 0), 0);
+
+            const rowsHtml = entries
+              .slice()
+              .reverse()
+              .map((entry) => {
+                const badge = entry.firstTry
+                  ? '<span class="report-pill-ok">In 1× goed</span>'
+                  : '<span class="report-pill-done">Opgelost</span>';
+                return `
+                  <tr>
+                    <td class="report-mono">${escapeHtml(entry.timeStr)}</td>
+                    <td class="report-mono">${escapeHtml(entry.nr)}</td>
+                    <td>${escapeHtml(entry.category)}</td>
+                    <td class="report-mono">${entry.wrongAttempts}</td>
+                    <td>${badge}</td>
+                  </tr>
+                `;
+              })
+              .join('');
+
+            previewBody.innerHTML = `
+              <div class="report-stats-grid">
+                <div class="report-stat-box">
+                  <p class="report-stat-val">${total}</p>
+                  <p class="report-stat-lbl">Afgeronde opgaven</p>
+                </div>
+                <div class="report-stat-box">
+                  <p class="report-stat-val">${firstTry} / ${total}</p>
+                  <p class="report-stat-lbl">In 1× zonder fouten</p>
+                </div>
+                <div class="report-stat-box">
+                  <p class="report-stat-val">${totalWrong}</p>
+                  <p class="report-stat-lbl">Foutpogingen / hints</p>
+                </div>
+              </div>
+              <div class="report-log-wrap">
+                <table class="report-log-table">
+                  <thead>
+                    <tr>
+                      <th>Tijd</th>
+                      <th>Opgave</th>
+                      <th>Onderwerp</th>
+                      <th>Fouten</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          function showReportError(title, msg) {
+            feedbackBox.innerHTML = `
+              <div class="feedback-box animate-in" role="alert">
+                ${iconAlert(18)}
+                <div>
+                  <p class="feedback-title">${escapeHtml(title)}</p>
+                  <p class="feedback-message">${escapeHtml(msg)}</p>
+                </div>
+              </div>
+            `;
+          }
+
+          function showReportSuccess(formatLabel, filename) {
+            feedbackBox.innerHTML = `
+              <div class="report-success-box animate-in" role="status">
+                ${iconCheck(18)}
+                <div>
+                  <strong>${escapeHtml(formatLabel)} gedownload (${escapeHtml(filename)})</strong><br />
+                  Open je opdracht in Google Classroom en klik op <em>Toevoegen of maken → Bestand</em> om dit oefenrapport in te leveren.
+                </div>
+              </div>
+            `;
+          }
+
+          function validateBeforeDownload() {
+            if (state.practiceLog.length === 0) {
+              showReportError(
+                'Nog geen opgaven in je logboek',
+                'Los eerst minstens één opgave volledig op (stap 1 t/m 5) voordat je een oefenrapport downloadt.'
+              );
+              return null;
+            }
+            const name = nameInput.value.trim();
+            const klas = classInput.value.trim();
+            if (!name || !klas) {
+              showReportError(
+                'Vul naam en klas in',
+                'Vul zowel je voor- en achternaam als je klas in, zodat je docent in Google Classroom ziet van wie het rapport is.'
+              );
+              if (!name) nameInput.focus();
+              else classInput.focus();
+              return null;
+            }
+            saveStudentInfo(name, klas);
+            return { name, klas };
+          }
+
+          function buildFilename(name, klas, ext) {
+            const now = new Date();
+            const datePart = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const nSlug = slugifyFilename(name) || 'leerling';
+            const kSlug = slugifyFilename(klas) || 'klas';
+            return `oefenrapport-${nSlug}-${kSlug}-${datePart}.${ext}`;
+          }
+
+          function handleDownloadPng() {
+            const info = validateBeforeDownload();
+            if (!info) return;
+            const canvases = renderReportCanvases(info.name, info.klas, state.practiceLog, 'png');
+            const filename = buildFilename(info.name, info.klas, 'png');
+            canvases[0].toBlob((blob) => {
+              if (!blob) return;
+              triggerBlobDownload(blob, filename);
+              showReportSuccess('PNG-afbeelding', filename);
+            }, 'image/png');
+          }
+
+          function handleDownloadPdf() {
+            const info = validateBeforeDownload();
+            if (!info) return;
+            const canvases = renderReportCanvases(info.name, info.klas, state.practiceLog, 'pdf');
+            const pdfBlob = buildPdfFromCanvases(canvases);
+            const filename = buildFilename(info.name, info.klas, 'pdf');
+            triggerBlobDownload(pdfBlob, filename);
+            showReportSuccess('PDF-rapport', filename);
+          }
+
+          openReportModal = function () {
+            const saved = loadStudentInfo();
+            if (!nameInput.value && saved.name) nameInput.value = saved.name;
+            if (!classInput.value && saved.klas) classInput.value = saved.klas;
+            feedbackBox.innerHTML = '';
+            resetClearBtn();
+            renderReportPreview();
+            modal.classList.add('is-open');
+            if (!nameInput.value) nameInput.focus();
+          };
+
+          function closeModal() {
+            modal.classList.remove('is-open');
+            feedbackBox.innerHTML = '';
+            resetClearBtn();
+          }
+
+          openBtn.addEventListener('click', openReportModal);
+          closeBtn.addEventListener('click', closeModal);
+          pngBtn.addEventListener('click', handleDownloadPng);
+          pdfBtn.addEventListener('click', handleDownloadPdf);
+
+          clearBtn.addEventListener('click', () => {
+            if (!confirmClearArmed) {
+              confirmClearArmed = true;
+              clearBtn.classList.add('is-confirming');
+              clearBtn.textContent = 'Nogmaals klikken om te wissen';
+              return;
+            }
+            state.practiceLog = [];
+            savePracticeLog([]);
+            state.solvedCount = 0;
+            saveSolvedCount(0);
+            document.getElementById('solved-count').textContent = '0';
+            const repCountEl = document.getElementById('report-btn-count');
+            if (repCountEl) repCountEl.textContent = '';
+            feedbackBox.innerHTML = '';
+            resetClearBtn();
+            renderReportPreview();
+          });
+
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+              closeModal();
+            }
+          });
+        }
+
+        /* =====================================================================
+           12. INITIALISATIE
            ===================================================================== */
 
         document.getElementById('new-problem-btn').addEventListener('click', nextProblem);
         initSearch();
         initCustomProblemModal();
+        initReportModal();
         nextProblem();
       })();
     </script>
