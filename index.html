@@ -127,11 +127,71 @@
         }
       }
 
+      .brand-left-group {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
       .brand-lockup {
         display: flex;
         align-items: center;
         gap: 12px;
         min-width: 0;
+      }
+
+      .header-file-tools {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding-left: 14px;
+        border-left: 1px solid var(--slate-800);
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 520px) {
+        .header-file-tools {
+          padding-left: 0;
+          border-left: none;
+        }
+      }
+
+      .icon-tool-btn {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--slate-700);
+        background-color: var(--slate-800);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
+        flex-shrink: 0;
+      }
+
+      .icon-tool-btn svg {
+        stroke: #ffffff;
+      }
+
+      .icon-tool-btn:hover {
+        background-color: var(--slate-700);
+        border-color: var(--blue-500);
+      }
+
+      .icon-tool-btn:active {
+        transform: translateY(1px);
+      }
+
+      .icon-tool-btn:focus-visible {
+        outline: 2px solid var(--blue-400);
+        outline-offset: 2px;
       }
 
       .brand-icon {
@@ -1399,26 +1459,31 @@
         flex-wrap: wrap;
       }
 
-      /* Oefenrapport Modal (PDF & PNG voor Google Classroom) */
+      /* Afdrukken / Oefenrapport Modal (PDF & PNG voor Google Classroom) */
       .report-modal-card {
         max-width: 680px;
       }
 
       .report-badge-count {
+        position: absolute;
+        top: -6px;
+        right: -6px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 20px;
-        height: 19px;
-        padding: 0 6px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
         border-radius: 999px;
-        background-color: rgba(37, 99, 235, 0.25);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: var(--blue-300);
+        background-color: var(--blue-600);
+        border: 1.5px solid var(--slate-950);
+        color: #ffffff;
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         font-weight: 700;
+        line-height: 1;
         font-variant-numeric: tabular-nums;
+        pointer-events: none;
       }
 
       .report-badge-count:empty {
@@ -1612,20 +1677,148 @@
         border-color: rgba(239, 68, 68, 0.55);
         color: #fecaca;
       }
+
+      /* Opslaan als (.nask) modal */
+      .save-as-modal-card {
+        max-width: 520px;
+      }
+
+      .save-filename-row {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .save-filename-row .report-input {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-right: none;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+      }
+
+      .save-ext-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        background-color: var(--slate-800);
+        border: 1px solid var(--slate-700);
+        border-top-right-radius: var(--radius-md);
+        border-bottom-right-radius: var(--radius-md);
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--blue-300);
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .save-as-tip {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        background-color: var(--slate-800);
+        border: 1px solid var(--slate-700);
+        font-size: 0.79rem;
+        color: var(--text-secondary);
+        line-height: 1.45;
+      }
+
+      /* Korte melding bij bestand openen / opslaan */
+      .app-toast {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 60;
+        max-width: min(420px, calc(100vw - 32px));
+        padding: 11px 14px;
+        border-radius: var(--radius-md);
+        background-color: var(--slate-900);
+        border: 1px solid var(--slate-700);
+        color: var(--text-primary);
+        font-size: 0.84rem;
+        line-height: 1.4;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: flex-start;
+        gap: 10px;
+        cursor: pointer;
+      }
+
+      .app-toast.is-visible {
+        display: flex;
+      }
+
+      .app-toast.is-success {
+        background-color: rgba(6, 78, 59, 0.95);
+        border-color: rgba(16, 185, 129, 0.55);
+        color: #ecfdf5;
+      }
+
+      .app-toast.is-error {
+        background-color: rgba(127, 29, 29, 0.95);
+        border-color: rgba(248, 113, 113, 0.55);
+        color: #fef2f2;
+      }
     </style>
   </head>
   <body>
     <header class="topbar">
       <div class="topbar-row">
-        <div class="brand-lockup">
-          <span class="brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-          </span>
-          <div class="brand-text">
-            <h1 class="brand-title">Rekenen Nask1 Electriciteit</h1>
-            <p class="brand-subtitle">Natuurkunde · vmbo 4 kader</p>
+        <div class="brand-left-group">
+          <div class="brand-lockup">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </span>
+            <div class="brand-text">
+              <h1 class="brand-title">Rekenen Nask1 Electriciteit</h1>
+              <p class="brand-subtitle">Natuurkunde · vmbo 4 kader</p>
+            </div>
+          </div>
+          <div class="header-file-tools" role="toolbar" aria-label="Bestand en afdrukken">
+            <button
+              type="button"
+              class="icon-tool-btn"
+              id="file-open-btn"
+              title="Voortgang openen (.nask)"
+              aria-label="Voortgang openen"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H8a2 2 0 0 0-1.9 1.37L3.5 19A2 2 0 0 1 2 17.1V6z" />
+                <path d="M5.5 19h14.1a2 2 0 0 0 1.93-1.48l1.6-6A1.5 1.5 0 0 0 21.68 10H8a2 2 0 0 0-1.9 1.37L4 17.5A1.5 1.5 0 0 0 5.5 19z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-tool-btn"
+              id="file-save-btn"
+              title="Voortgang opslaan als (.nask)"
+              aria-label="Voortgang opslaan als"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-tool-btn"
+              id="print-report-btn"
+              title="Afdrukken / Downloaden (PDF of PNG)"
+              aria-label="Afdrukken of oefenrapport downloaden als PDF of PNG"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span class="report-badge-count" id="report-btn-count"></span>
+            </button>
+            <input type="file" id="progress-file-input" accept=".nask,.json,application/json" class="sr-only" aria-label="Voortgangsbestand kiezen" />
           </div>
         </div>
         <div class="topbar-actions">
@@ -1661,16 +1854,6 @@
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
             </svg>
             Eigen opgave
-          </button>
-          <button type="button" class="btn btn-secondary" id="report-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-            </svg>
-            Oefenrapport
-            <span class="report-badge-count" id="report-btn-count"></span>
           </button>
           <button type="button" class="btn btn-primary" id="new-problem-btn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1757,11 +1940,11 @@
       </div>
     </div>
 
-    <!-- Modal: Oefenrapport downloaden als PDF of PNG voor Google Classroom -->
+    <!-- Modal: Afdrukken / Oefenrapport downloaden als PDF of PNG voor Google Classroom -->
     <div class="modal-overlay" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
       <div class="modal-card report-modal-card animate-in">
         <div class="modal-header">
-          <h2 class="modal-title" id="report-modal-title">Oefenrapport voor Google Classroom</h2>
+          <h2 class="modal-title" id="report-modal-title">Afdrukken (PDF of PNG)</h2>
           <button type="button" class="modal-close-btn" id="report-modal-close" aria-label="Venster sluiten">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -1771,7 +1954,7 @@
         </div>
         <div class="modal-body">
           <p class="modal-desc">
-            Vul je naam en klas in en download je oefenbewijs als <strong>PDF</strong> of <strong>PNG</strong>. Lever het bestand daarna in bij Google Classroom via <em>Toevoegen of maken → Bestand</em>.
+            Vul je naam en klas in en kies hieronder of je je oefenrapport als <strong>PNG-afbeelding</strong> of <strong>PDF-document</strong> wilt downloaden om in te leveren in Google Classroom.
           </p>
           <div class="report-form-grid">
             <div class="report-field">
@@ -1802,7 +1985,7 @@
           <button type="button" class="btn btn-ghost-danger" id="report-clear-btn">Logboek wissen</button>
           <div class="modal-footer-group">
             <button type="button" class="btn btn-secondary" id="report-download-png">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                 <circle cx="8.5" cy="8.5" r="1.5" />
                 <polyline points="21 15 16 10 5 21" />
@@ -1810,7 +1993,7 @@
               Download PNG
             </button>
             <button type="button" class="btn btn-primary" id="report-download-pdf">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
@@ -1821,6 +2004,78 @@
         </div>
       </div>
     </div>
+
+    <!-- Modal: Voortgang opslaan als (.nask) -->
+    <div class="modal-overlay" id="save-as-modal" role="dialog" aria-modal="true" aria-labelledby="save-as-modal-title">
+      <div class="modal-card save-as-modal-card animate-in">
+        <div class="modal-header">
+          <h2 class="modal-title" id="save-as-modal-title">Voortgang opslaan als</h2>
+          <button type="button" class="modal-close-btn" id="save-as-modal-close" aria-label="Venster sluiten">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc">
+            Bewaar je afgeronde opgaven en je huidige opgave in een <strong>.nask</strong>-bestand, zodat je de volgende les direct verder kunt waar je gebleven was.
+          </p>
+          <div class="report-form-grid">
+            <div class="report-field">
+              <label class="report-label" for="save-student-name">Naam leerling (optioneel)</label>
+              <input
+                type="text"
+                id="save-student-name"
+                class="report-input"
+                placeholder="Bijv. Lisa de Vries"
+                autocomplete="name"
+              />
+            </div>
+            <div class="report-field">
+              <label class="report-label" for="save-student-class">Klas (optioneel)</label>
+              <input
+                type="text"
+                id="save-student-class"
+                class="report-input"
+                placeholder="Bijv. 4K2"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+          <div class="report-field">
+            <label class="report-label" for="save-filename-input">Bestandsnaam</label>
+            <div class="save-filename-row">
+              <input
+                type="text"
+                id="save-filename-input"
+                class="report-input"
+                placeholder="lisa-4k2-elektriciteit"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <span class="save-ext-badge">.nask</span>
+            </div>
+          </div>
+          <p class="save-as-tip">
+            Tip voor Chromebook: sla het <strong>.nask</strong>-bestand op in je eigen <strong>Google Drive</strong> (of in Downloads). De volgende les open je het weer met het map-icoontje linksboven.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="save-as-cancel">Annuleren</button>
+          <button type="button" class="btn btn-primary" id="save-as-confirm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            Opslaan (.nask)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-toast" class="app-toast" role="status" aria-live="polite" title="Klik om te sluiten"></div>
 
     <script>
       (function () {
@@ -3588,6 +3843,7 @@
         const STORAGE_KEY = 'vmbo4_elektriciteit_solved_v1';
         const STORAGE_LOG_KEY = 'vmbo4_elektriciteit_log_v1';
         const STORAGE_STUDENT_KEY = 'vmbo4_elektriciteit_student_v1';
+        const STORAGE_SESSION_KEY = 'vmbo4_elektriciteit_session_v1';
 
         const CATEGORIES = [
           { id: 'all', label: 'Alles door elkaar (Toetsmix)' },
@@ -3687,6 +3943,213 @@
           } catch (_) {
             // Ignore storage restrictions
           }
+        }
+
+        function buildSessionSnapshot() {
+          const prob = state.currentProblem;
+          if (!prob) return null;
+          return {
+            selectedCategory: state.selectedCategory,
+            problemId: prob.isCustom ? null : prob.id,
+            customProblem: prob.isCustom ? prob : null,
+            activeStep: state.activeStep,
+            attempts: {
+              1: state.attempts[1] || 0,
+              2: state.attempts[2] || 0,
+              3: state.attempts[3] || 0,
+              4: state.attempts[4] || 0,
+              5: state.attempts[5] || 0
+            },
+            step1Val: state.step1Val || '',
+            step2Rows: Array.isArray(state.step2Rows)
+              ? state.step2Rows.map((r) => ({ qty: r.qty || '', val: r.val || '', unit: r.unit || '' }))
+              : [],
+            step3Val: state.step3Val || '',
+            step4Vals: Array.isArray(state.step4Vals) ? state.step4Vals.slice() : [],
+            step4VerifiedNums: Array.isArray(state.step4VerifiedNums) ? state.step4VerifiedNums.slice() : null,
+            step5Num: state.step5Num || '',
+            step5Unit: state.step5Unit || '',
+            step5VerifiedNum: typeof state.step5VerifiedNum === 'number' ? state.step5VerifiedNum : null,
+            elapsedSec: Math.max(0, Math.min(3600, Math.round((Date.now() - state.problemStartedAt) / 1000)))
+          };
+        }
+
+        function saveSessionSnapshot() {
+          try {
+            const snap = buildSessionSnapshot();
+            if (!snap) return;
+            localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(snap));
+          } catch (_) {
+            // Ignore storage restrictions
+          }
+        }
+
+        function clearSavedSession() {
+          try {
+            localStorage.removeItem(STORAGE_SESSION_KEY);
+          } catch (_) {
+            // Ignore storage restrictions
+          }
+        }
+
+        function restoreSessionSnapshot(snap) {
+          if (!snap || typeof snap !== 'object') return false;
+
+          let prob = null;
+          if (typeof snap.problemId === 'string' && snap.problemId) {
+            prob = PROBLEMS.find((p) => p.id === snap.problemId) || null;
+          } else if (
+            snap.customProblem &&
+            typeof snap.customProblem === 'object' &&
+            typeof snap.customProblem.text === 'string' &&
+            FORMULA_MAP[snap.customProblem.formulaId] &&
+            QUANTITY_MAP[snap.customProblem.asked] &&
+            Array.isArray(snap.customProblem.givens)
+          ) {
+            prob = snap.customProblem;
+          }
+          if (!prob) return false;
+
+          const validCat = CATEGORIES.some((c) => c.id === snap.selectedCategory) ? snap.selectedCategory : 'all';
+          state.selectedCategory = validCat;
+          state.deck = [];
+          state.currentProblem = prob;
+
+          const formula = FORMULA_MAP[prob.formulaId];
+          let step = Number(snap.activeStep);
+          if (!Number.isInteger(step) || step < 1 || step > 6) step = 1;
+
+          const verified4 =
+            Array.isArray(snap.step4VerifiedNums) && snap.step4VerifiedNums.length === formula.slots.length
+              ? snap.step4VerifiedNums.map(Number)
+              : null;
+          if (step >= 5 && (!verified4 || verified4.some((v) => !Number.isFinite(v)))) {
+            step = 4;
+          }
+          if (step === 6 && typeof snap.step5VerifiedNum !== 'number') {
+            step = 5;
+          }
+
+          state.activeStep = step;
+          state.attempts = {
+            1: Number(snap.attempts && snap.attempts[1]) || 0,
+            2: Number(snap.attempts && snap.attempts[2]) || 0,
+            3: Number(snap.attempts && snap.attempts[3]) || 0,
+            4: Number(snap.attempts && snap.attempts[4]) || 0,
+            5: Number(snap.attempts && snap.attempts[5]) || 0
+          };
+          state.feedback = { 1: null, 2: null, 3: null, 4: null, 5: null };
+
+          state.step1Val = typeof snap.step1Val === 'string' ? snap.step1Val : '';
+          state.step2Rows = prob.givens.map((_, idx) => {
+            const savedRow = Array.isArray(snap.step2Rows) ? snap.step2Rows[idx] : null;
+            return {
+              qty: savedRow && typeof savedRow.qty === 'string' ? savedRow.qty : '',
+              val: savedRow && typeof savedRow.val === 'string' ? savedRow.val : '',
+              unit: savedRow && typeof savedRow.unit === 'string' ? savedRow.unit : ''
+            };
+          });
+          state.step3Val = typeof snap.step3Val === 'string' ? snap.step3Val : '';
+          state.step4Vals =
+            step >= 4
+              ? formula.slots.map((_, idx) =>
+                  Array.isArray(snap.step4Vals) && typeof snap.step4Vals[idx] === 'string' ? snap.step4Vals[idx] : ''
+                )
+              : [];
+          state.step4VerifiedNums = verified4;
+          state.step5Num = typeof snap.step5Num === 'string' ? snap.step5Num : '';
+          state.step5Unit = typeof snap.step5Unit === 'string' ? snap.step5Unit : '';
+          state.step5VerifiedNum = typeof snap.step5VerifiedNum === 'number' ? snap.step5VerifiedNum : null;
+
+          const elapsed = Math.max(0, Math.min(3600, Number(snap.elapsedSec) || 0));
+          state.problemStartedAt = Date.now() - elapsed * 1000;
+
+          renderAll();
+          return true;
+        }
+
+        function loadAndRestoreSavedSession() {
+          try {
+            const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+            if (!raw) return false;
+            return restoreSessionSnapshot(JSON.parse(raw));
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function buildProgressExportPayload(name, klas) {
+          return {
+            app: 'rekenen-nask1-electriciteit',
+            theme: 'elektriciteit',
+            version: 1,
+            savedAt: new Date().toISOString(),
+            student: { name: String(name || '').trim(), klas: String(klas || '').trim() },
+            solvedCount: state.solvedCount,
+            practiceLog: state.practiceLog,
+            session: buildSessionSnapshot()
+          };
+        }
+
+        function importProgressPayload(rawText) {
+          let data;
+          try {
+            data = JSON.parse(String(rawText || ''));
+          } catch (_) {
+            return { ok: false, error: 'Dit bestand is geen geldig .nask-voortgangsbestand.' };
+          }
+
+          if (!data || data.app !== 'rekenen-nask1-electriciteit' || !Array.isArray(data.practiceLog)) {
+            return {
+              ok: false,
+              error: 'Dit .nask-bestand hoort niet bij Rekenen Nask1 Electriciteit. Kies een bestand dat je eerder hebt opgeslagen.'
+            };
+          }
+
+          const sanitizedLog = data.practiceLog
+            .filter((item) => item && typeof item === 'object' && typeof item.nr === 'string')
+            .map((item) => ({
+              timestamp: typeof item.timestamp === 'string' ? item.timestamp : new Date().toISOString(),
+              dateStr: typeof item.dateStr === 'string' ? item.dateStr : '',
+              timeStr: typeof item.timeStr === 'string' ? item.timeStr : '-',
+              nr: String(item.nr).slice(0, 20),
+              category: typeof item.category === 'string' ? item.category : 'Elektriciteit',
+              formula: typeof item.formula === 'string' ? item.formula : '',
+              durationSec: Math.max(1, Math.min(3600, Number(item.durationSec) || 1)),
+              wrongAttempts: Math.max(0, Number(item.wrongAttempts) || 0),
+              attemptsByStep:
+                Array.isArray(item.attemptsByStep) && item.attemptsByStep.length === 5
+                  ? item.attemptsByStep.map((v) => Math.max(0, Number(v) || 0))
+                  : [0, 0, 0, 0, 0],
+              firstTry: Boolean(item.firstTry)
+            }));
+
+          const studentName = data.student && typeof data.student.name === 'string' ? data.student.name.trim() : '';
+          const studentClass = data.student && typeof data.student.klas === 'string' ? data.student.klas.trim() : '';
+
+          state.practiceLog = sanitizedLog;
+          savePracticeLog(sanitizedLog);
+
+          const importedSolved = Math.max(Number(data.solvedCount) || 0, sanitizedLog.length);
+          state.solvedCount = importedSolved;
+          saveSolvedCount(importedSolved);
+
+          if (studentName || studentClass) {
+            saveStudentInfo(studentName, studentClass);
+          }
+
+          const resumed = data.session ? restoreSessionSnapshot(data.session) : false;
+          if (!resumed) {
+            renderAll();
+          }
+
+          return {
+            ok: true,
+            count: sanitizedLog.length,
+            resumed,
+            studentName,
+            studentClass
+          };
         }
 
         function recordCompletedProblem(prob) {
@@ -4519,7 +4982,12 @@
                 <p class="summary-footer-note">Klaar voor de volgende berekening?</p>
                 <div class="summary-footer-actions">
                   <button type="button" class="btn btn-secondary" id="summary-report-btn">
-                    Oefenrapport
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 6 2 18 2 18 9" />
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                      <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                    Afdrukken (PDF / PNG)
                   </button>
                   <button type="button" class="btn btn-primary" id="summary-next-btn">
                     Nieuwe opgave
@@ -4591,6 +5059,7 @@
             if (sel) {
               sel.addEventListener('change', (e) => {
                 state.step1Val = e.target.value;
+                saveSessionSnapshot();
               });
             }
           }
@@ -4602,6 +5071,7 @@
               const evt = el.tagName === 'SELECT' ? 'change' : 'input';
               el.addEventListener(evt, (e) => {
                 state.step2Rows[idx][field] = e.target.value;
+                saveSessionSnapshot();
               });
               if (el.tagName === 'INPUT') {
                 el.addEventListener('keydown', (e) => {
@@ -4616,6 +5086,7 @@
             if (sel) {
               sel.addEventListener('change', (e) => {
                 state.step3Val = e.target.value;
+                saveSessionSnapshot();
               });
             }
           }
@@ -4625,6 +5096,7 @@
               const idx = Number(el.dataset.slotIndex);
               el.addEventListener('input', (e) => {
                 state.step4Vals[idx] = e.target.value;
+                saveSessionSnapshot();
               });
               el.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') checkStep4();
@@ -4638,6 +5110,7 @@
             if (numEl) {
               numEl.addEventListener('input', (e) => {
                 state.step5Num = e.target.value;
+                saveSessionSnapshot();
               });
               numEl.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') checkStep5();
@@ -4646,6 +5119,7 @@
             if (unitEl) {
               unitEl.addEventListener('change', (e) => {
                 state.step5Unit = e.target.value;
+                saveSessionSnapshot();
               });
             }
           }
@@ -4687,6 +5161,7 @@
           renderCategoryBar();
           renderProgressRail();
           renderSteps();
+          saveSessionSnapshot();
         }
 
         /* =====================================================================
@@ -5875,8 +6350,26 @@
           setTimeout(() => URL.revokeObjectURL(url), 2500);
         }
 
+        let toastTimer = null;
+
+        function showAppToast(type, title, detail) {
+          const toastEl = document.getElementById('app-toast');
+          if (!toastEl) return;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastEl.className = `app-toast is-visible ${type === 'error' ? 'is-error' : 'is-success'} animate-in`;
+          toastEl.innerHTML = `
+            ${type === 'error' ? iconAlert(18) : iconCheck(18)}
+            <div>
+              <strong>${escapeHtml(title)}</strong>${detail ? `<br /><span>${escapeHtml(detail)}</span>` : ''}
+            </div>
+          `;
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('is-visible');
+          }, 5200);
+        }
+
         function initReportModal() {
-          const openBtn = document.getElementById('report-btn');
+          const printBtn = document.getElementById('print-report-btn');
           const modal = document.getElementById('report-modal');
           const closeBtn = document.getElementById('report-modal-close');
           const nameInput = document.getElementById('report-student-name');
@@ -5903,7 +6396,7 @@
             if (!hasEntries) {
               previewBody.innerHTML = `
                 <div class="report-empty-box">
-                  Je hebt nog geen opgaven afgerond in dit logboek. Los eerst minstens één opgave volledig op (stap 1 t/m 5) om een oefenrapport te downloaden.
+                  Je hebt nog geen opgaven afgerond in dit logboek. Los eerst minstens één opgave volledig op (stap 1 t/m 5) om een oefenrapport als PNG of PDF te downloaden.
                 </div>
               `;
               return;
@@ -5976,13 +6469,13 @@
             `;
           }
 
-          function showReportSuccess(formatLabel, filename) {
+          function showReportSuccess(title, detailHtml) {
             feedbackBox.innerHTML = `
               <div class="report-success-box animate-in" role="status">
                 ${iconCheck(18)}
                 <div>
-                  <strong>${escapeHtml(formatLabel)} gedownload (${escapeHtml(filename)})</strong><br />
-                  Open je opdracht in Google Classroom en klik op <em>Toevoegen of maken → Bestand</em> om dit oefenrapport in te leveren.
+                  <strong>${escapeHtml(title)}</strong><br />
+                  ${detailHtml}
                 </div>
               </div>
             `;
@@ -6011,23 +6504,26 @@
             return { name, klas };
           }
 
-          function buildFilename(name, klas, ext) {
+          function buildFilename(prefix, name, klas, ext) {
             const now = new Date();
             const datePart = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
             const nSlug = slugifyFilename(name) || 'leerling';
             const kSlug = slugifyFilename(klas) || 'klas';
-            return `oefenrapport-${nSlug}-${kSlug}-${datePart}.${ext}`;
+            return `${prefix}-${nSlug}-${kSlug}-${datePart}.${ext}`;
           }
 
           function handleDownloadPng() {
             const info = validateBeforeDownload();
             if (!info) return;
             const canvases = renderReportCanvases(info.name, info.klas, state.practiceLog, 'png');
-            const filename = buildFilename(info.name, info.klas, 'png');
+            const filename = buildFilename('oefenrapport', info.name, info.klas, 'png');
             canvases[0].toBlob((blob) => {
               if (!blob) return;
               triggerBlobDownload(blob, filename);
-              showReportSuccess('PNG-afbeelding', filename);
+              showReportSuccess(
+                `PNG-afbeelding gedownload (${filename})`,
+                'Open je opdracht in Google Classroom en klik op <em>Toevoegen of maken → Bestand</em> om dit oefenrapport in te leveren.'
+              );
             }, 'image/png');
           }
 
@@ -6036,15 +6532,18 @@
             if (!info) return;
             const canvases = renderReportCanvases(info.name, info.klas, state.practiceLog, 'pdf');
             const pdfBlob = buildPdfFromCanvases(canvases);
-            const filename = buildFilename(info.name, info.klas, 'pdf');
+            const filename = buildFilename('oefenrapport', info.name, info.klas, 'pdf');
             triggerBlobDownload(pdfBlob, filename);
-            showReportSuccess('PDF-rapport', filename);
+            showReportSuccess(
+              `PDF-rapport gedownload (${filename})`,
+              'Open je opdracht in Google Classroom en klik op <em>Toevoegen of maken → Bestand</em> om dit oefenrapport in te leveren.'
+            );
           }
 
           openReportModal = function () {
             const saved = loadStudentInfo();
-            if (!nameInput.value && saved.name) nameInput.value = saved.name;
-            if (!classInput.value && saved.klas) classInput.value = saved.klas;
+            if (saved.name) nameInput.value = saved.name;
+            if (saved.klas) classInput.value = saved.klas;
             feedbackBox.innerHTML = '';
             resetClearBtn();
             renderReportPreview();
@@ -6058,7 +6557,7 @@
             resetClearBtn();
           }
 
-          openBtn.addEventListener('click', openReportModal);
+          printBtn.addEventListener('click', openReportModal);
           closeBtn.addEventListener('click', closeModal);
           pngBtn.addEventListener('click', handleDownloadPng);
           pdfBtn.addEventListener('click', handleDownloadPdf);
@@ -6074,6 +6573,7 @@
             savePracticeLog([]);
             state.solvedCount = 0;
             saveSolvedCount(0);
+            clearSavedSession();
             document.getElementById('solved-count').textContent = '0';
             const repCountEl = document.getElementById('report-btn-count');
             if (repCountEl) repCountEl.textContent = '';
@@ -6093,6 +6593,173 @@
           });
         }
 
+        function initFileTools() {
+          const openBtn = document.getElementById('file-open-btn');
+          const saveBtn = document.getElementById('file-save-btn');
+          const fileInput = document.getElementById('progress-file-input');
+          const toastEl = document.getElementById('app-toast');
+
+          const saveModal = document.getElementById('save-as-modal');
+          const saveCloseBtn = document.getElementById('save-as-modal-close');
+          const saveCancelBtn = document.getElementById('save-as-cancel');
+          const saveConfirmBtn = document.getElementById('save-as-confirm');
+          const saveNameInput = document.getElementById('save-student-name');
+          const saveClassInput = document.getElementById('save-student-class');
+          const saveFilenameInput = document.getElementById('save-filename-input');
+
+          let filenameManuallyEdited = false;
+
+          function defaultSaveBaseName(name, klas) {
+            const now = new Date();
+            const datePart = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const parts = [];
+            const nSlug = slugifyFilename(name);
+            const kSlug = slugifyFilename(klas);
+            if (nSlug) parts.push(nSlug);
+            if (kSlug) parts.push(kSlug);
+            parts.push('elektriciteit', datePart);
+            return parts.join('-');
+          }
+
+          function sanitizeBaseFilename(raw) {
+            const stripped = String(raw || '')
+              .trim()
+              .replace(/\.(nask|json)$/i, '');
+            const clean = slugifyFilename(stripped);
+            return clean || defaultSaveBaseName(saveNameInput.value, saveClassInput.value);
+          }
+
+          function openSaveAsModal() {
+            const saved = loadStudentInfo();
+            saveNameInput.value = saved.name || '';
+            saveClassInput.value = saved.klas || '';
+            filenameManuallyEdited = false;
+            saveFilenameInput.value = defaultSaveBaseName(saveNameInput.value, saveClassInput.value);
+            saveModal.classList.add('is-open');
+            saveFilenameInput.focus();
+            saveFilenameInput.select();
+          }
+
+          function closeSaveAsModal() {
+            saveModal.classList.remove('is-open');
+          }
+
+          async function handleConfirmSaveAs() {
+            const name = saveNameInput.value.trim();
+            const klas = saveClassInput.value.trim();
+            if (name || klas) saveStudentInfo(name, klas);
+
+            const baseName = sanitizeBaseFilename(saveFilenameInput.value);
+            const filename = `${baseName}.nask`;
+            const payload = buildProgressExportPayload(name, klas);
+            const jsonText = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonText], { type: 'application/json' });
+
+            // Gebruik alleen native "Opslaan als"-venster buiten cross-origin iframe (bijv. directe GitHub Pages-tab)
+            let savedViaPicker = false;
+            if (typeof window.showSaveFilePicker === 'function' && window.self === window.top) {
+              try {
+                const handle = await window.showSaveFilePicker({
+                  suggestedName: filename,
+                  types: [
+                    {
+                      description: 'NaSk1 voortgangsbestand (.nask)',
+                      accept: { 'application/json': ['.nask'] }
+                    }
+                  ]
+                });
+                const writable = await handle.createWritable();
+                await writable.write(blob);
+                await writable.close();
+                savedViaPicker = true;
+                closeSaveAsModal();
+                showAppToast('success', `Opgeslagen als ${handle.name || filename}`, 'Je kunt dit .nask-bestand later weer openen om verder te gaan.');
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+
+            if (!savedViaPicker) {
+              triggerBlobDownload(blob, filename);
+              closeSaveAsModal();
+              showAppToast('success', `Opgeslagen als ${filename}`, 'Bewaar dit bestand op je apparaat of in je eigen Google Drive.');
+            }
+          }
+
+          function handleOpenFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              const res = importProgressPayload(reader.result);
+              if (!res.ok) {
+                showAppToast('error', 'Kon bestand niet openen', res.error);
+                return;
+              }
+              const countText = `${res.count} ${res.count === 1 ? 'afgeronde opgave' : 'afgeronde opgaven'} geladen`;
+              showAppToast(
+                'success',
+                `Voortgang geopend (${file.name})`,
+                res.resumed ? `${countText} — je lopende opgave staat weer klaar.` : `${countText}.`
+              );
+            };
+            reader.onerror = () => {
+              showAppToast('error', 'Fout bij openen', 'Het geselecteerde bestand kon niet worden gelezen.');
+            };
+            reader.readAsText(file);
+          }
+
+          openBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInput.click();
+          });
+
+          fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            handleOpenFile(file);
+          });
+
+          saveBtn.addEventListener('click', openSaveAsModal);
+          saveCloseBtn.addEventListener('click', closeSaveAsModal);
+          saveCancelBtn.addEventListener('click', closeSaveAsModal);
+          saveConfirmBtn.addEventListener('click', handleConfirmSaveAs);
+
+          saveFilenameInput.addEventListener('input', () => {
+            filenameManuallyEdited = true;
+          });
+
+          const syncAutoFilename = () => {
+            if (!filenameManuallyEdited) {
+              saveFilenameInput.value = defaultSaveBaseName(saveNameInput.value, saveClassInput.value);
+            }
+          };
+          saveNameInput.addEventListener('input', syncAutoFilename);
+          saveClassInput.addEventListener('input', syncAutoFilename);
+
+          saveFilenameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleConfirmSaveAs();
+            }
+          });
+
+          saveModal.addEventListener('click', (e) => {
+            if (e.target === saveModal) closeSaveAsModal();
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && saveModal.classList.contains('is-open')) {
+              closeSaveAsModal();
+            }
+          });
+
+          if (toastEl) {
+            toastEl.addEventListener('click', () => {
+              toastEl.classList.remove('is-visible');
+            });
+          }
+        }
+
         /* =====================================================================
            12. INITIALISATIE
            ===================================================================== */
@@ -6101,7 +6768,10 @@
         initSearch();
         initCustomProblemModal();
         initReportModal();
-        nextProblem();
+        initFileTools();
+        if (!loadAndRestoreSavedSession()) {
+          nextProblem();
+        }
       })();
     </script>
   </body>
