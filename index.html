@@ -146,7 +146,7 @@
       .header-file-tools {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         padding-left: 14px;
         border-left: 1px solid var(--slate-800);
         flex-shrink: 0;
@@ -161,28 +161,48 @@
 
       .icon-tool-btn {
         position: relative;
-        width: 38px;
-        height: 38px;
+        width: 34px;
+        height: 34px;
         padding: 0;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--slate-700);
-        background-color: var(--slate-800);
+        border-radius: var(--radius-sm);
+        border: none;
+        background-color: transparent;
         color: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
+        transition: color 160ms ease, transform 80ms ease;
         flex-shrink: 0;
       }
 
       .icon-tool-btn svg {
-        stroke: #ffffff;
+        stroke: currentColor;
+        transition: stroke 160ms ease, filter 160ms ease;
       }
 
       .icon-tool-btn:hover {
-        background-color: var(--slate-700);
-        border-color: var(--blue-500);
+        color: #60a5fa;
+      }
+
+      .icon-tool-btn:hover svg {
+        filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.8));
+      }
+
+      .icon-tool-btn.is-saved {
+        color: #34d399;
+      }
+
+      .icon-tool-btn.is-saved svg {
+        filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.45));
+      }
+
+      .icon-tool-btn.is-saved:hover {
+        color: #60a5fa;
+      }
+
+      .icon-tool-btn.is-saved:hover svg {
+        filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.8));
       }
 
       .icon-tool-btn:active {
@@ -192,6 +212,40 @@
       .icon-tool-btn:focus-visible {
         outline: 2px solid var(--blue-400);
         outline-offset: 2px;
+      }
+
+      .save-unsaved-dot {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background-color: #f59e0b;
+        box-shadow: 0 0 0 2px var(--slate-950), 0 0 7px rgba(245, 158, 11, 0.8);
+        display: none;
+        pointer-events: none;
+      }
+
+      .icon-tool-btn.is-unsaved .save-unsaved-dot {
+        display: block;
+      }
+
+      .filter-active-dot {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background-color: #3b82f6;
+        box-shadow: 0 0 0 2px var(--slate-950), 0 0 7px rgba(59, 130, 246, 0.85);
+        display: none;
+        pointer-events: none;
+      }
+
+      .icon-tool-btn.is-filtered .filter-active-dot {
+        display: block;
       }
 
       .brand-icon {
@@ -243,16 +297,206 @@
         flex-shrink: 0;
       }
 
-      /* Compact zoekveld in de topbalk */
-      .search-wrap {
-        position: relative;
-        width: 240px;
+      /* Filter & Opgave kiezen Modal (compact voor Chromebook & Google Sites) */
+      .filter-modal-card {
+        max-width: 720px;
+        overflow: visible;
       }
 
-      @media (min-width: 640px) {
-        .search-wrap {
-          width: 270px;
+      .filter-modal-card .modal-header {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        padding: 13px 18px;
+      }
+
+      .filter-modal-card .modal-body {
+        padding: 14px 18px;
+      }
+
+      .filter-modal-card .modal-footer {
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        padding: 12px 18px;
+      }
+
+      .filter-controls-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      /* Uitklapbare categorielijst met vinkjes */
+      .filter-cat-dropdown {
+        position: relative;
+        flex: 0 1 235px;
+        min-width: 200px;
+      }
+
+      @media (max-width: 560px) {
+        .filter-cat-dropdown {
+          flex: 1 1 100%;
+          min-width: 0;
         }
+      }
+
+      .filter-cat-trigger {
+        width: 100%;
+        height: 38px;
+        padding: 0 11px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--slate-700);
+        background-color: var(--slate-950);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.83rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .filter-cat-trigger:hover {
+        border-color: var(--slate-600);
+        background-color: var(--slate-800);
+      }
+
+      .filter-cat-trigger.has-active {
+        border-color: var(--blue-500);
+        color: #ffffff;
+      }
+
+      .filter-cat-trigger:focus-visible {
+        outline: none;
+        border-color: var(--blue-500);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+      }
+
+      .filter-cat-trigger-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+        text-align: left;
+      }
+
+      .filter-cat-chevron {
+        flex-shrink: 0;
+        color: var(--text-muted);
+        transition: transform 160ms ease, color 160ms ease;
+      }
+
+      .filter-cat-dropdown.is-open .filter-cat-trigger {
+        border-color: var(--blue-500);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+      }
+
+      .filter-cat-dropdown.is-open .filter-cat-chevron {
+        transform: rotate(180deg);
+        color: var(--blue-300);
+      }
+
+      .filter-cat-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        width: max(100%, 275px);
+        max-width: min(320px, calc(100vw - 48px));
+        max-height: 290px;
+        overflow-y: auto;
+        background-color: var(--slate-900);
+        border: 1px solid var(--slate-700);
+        border-radius: var(--radius-md);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        padding: 5px;
+        z-index: 30;
+        display: none;
+      }
+
+      .filter-cat-dropdown.is-open .filter-cat-menu {
+        display: block;
+      }
+
+      .filter-cat-option {
+        width: 100%;
+        appearance: none;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        padding: 7px 9px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 120ms ease;
+      }
+
+      .filter-cat-option:hover {
+        background-color: var(--slate-800);
+      }
+
+      .filter-cat-option.is-checked {
+        background-color: rgba(37, 99, 235, 0.16);
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .filter-cat-check {
+        width: 17px;
+        height: 17px;
+        border-radius: 4px;
+        border: 1.5px solid var(--slate-600);
+        background-color: var(--slate-950);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .filter-cat-option.is-checked .filter-cat-check {
+        background-color: var(--blue-600);
+        border-color: var(--blue-400);
+      }
+
+      .filter-cat-opt-label {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .filter-cat-opt-count {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .filter-cat-option.is-checked .filter-cat-opt-count {
+        color: var(--blue-300);
+      }
+
+      .filter-cat-divider {
+        height: 1px;
+        background-color: var(--slate-800);
+        margin: 4px 4px;
+      }
+
+      .filter-search-wrap {
+        position: relative;
+        flex: 1 1 210px;
+        min-width: 0;
       }
 
       .search-icon {
@@ -271,10 +515,10 @@
         padding: 0 32px 0 34px;
         border-radius: var(--radius-md);
         border: 1px solid var(--slate-700);
-        background-color: var(--slate-900);
+        background-color: var(--slate-950);
         color: var(--text-primary);
         font-family: var(--font-body);
-        font-size: 0.8125rem;
+        font-size: 0.83rem;
         transition: border-color 150ms ease, box-shadow 150ms ease;
       }
 
@@ -324,79 +568,235 @@
         color: #ffffff;
       }
 
-      .search-results {
-        position: absolute;
-        top: calc(100% + 6px);
-        right: 0;
-        width: min(420px, calc(100vw - 24px));
-        max-height: 360px;
+      .filter-hide-done-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+      }
+
+      .filter-hide-done-label input {
+        width: 15px;
+        height: 15px;
+        accent-color: var(--blue-500);
+        cursor: pointer;
+      }
+
+      .filter-selection-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+        padding: 7px 10px;
+        max-height: 70px;
         overflow-y: auto;
-        background-color: var(--slate-900);
-        border: 1px solid var(--slate-700);
-        border-radius: var(--radius-xl);
-        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-        z-index: 50;
+        border-radius: var(--radius-md);
+        background-color: rgba(37, 99, 235, 0.12);
+        border: 1px solid rgba(59, 130, 246, 0.32);
+      }
+
+      .filter-selection-bar:empty {
         display: none;
       }
 
-      .search-results.is-open {
-        display: block;
+      .filter-sel-title {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--blue-300);
+        margin-right: 2px;
+        white-space: nowrap;
       }
 
-      .search-results-head {
-        position: sticky;
-        top: 0;
-        background-color: var(--slate-950);
-        border-bottom: 1px solid var(--slate-800);
-        padding: 8px 12px;
+      .filter-sel-chip {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(96, 165, 250, 0.4);
+        background-color: rgba(37, 99, 235, 0.25);
+        color: #ffffff;
         font-family: var(--font-mono);
+        font-size: 0.73rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .filter-sel-chip:hover {
+        background-color: rgba(239, 68, 68, 0.28);
+        border-color: rgba(248, 113, 113, 0.55);
+      }
+
+      .filter-sel-clear {
+        margin-left: auto;
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--blue-300);
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+
+      .filter-sel-clear:hover {
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .filter-list-box {
+        border: 1px solid var(--slate-700);
+        border-radius: var(--radius-md);
+        background-color: var(--slate-950);
+        overflow: hidden;
+      }
+
+      .filter-list-head {
+        background-color: var(--slate-800);
+        border-bottom: 1px solid var(--slate-700);
+        padding: 7px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .filter-head-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .filter-head-action {
+        appearance: none;
+        border: 1px solid var(--slate-600);
+        background-color: var(--slate-900);
+        color: var(--blue-300);
+        font-family: var(--font-body);
         font-size: 0.72rem;
         font-weight: 600;
-        color: var(--text-muted);
+        padding: 2px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
       }
 
-      .search-result-item {
-        width: 100%;
+      .filter-head-action:hover {
+        background-color: var(--slate-700);
+        border-color: var(--blue-500);
+        color: #ffffff;
+      }
+
+      .filter-list-scroll {
+        max-height: min(260px, 42vh);
+        overflow-y: auto;
+      }
+
+      .filter-problem-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+        padding-right: 10px;
+        transition: background-color 120ms ease;
+      }
+
+      .filter-problem-row:last-child {
+        border-bottom: none;
+      }
+
+      .filter-problem-row:hover {
+        background-color: var(--slate-800);
+      }
+
+      .filter-problem-row.is-selected {
+        background-color: rgba(37, 99, 235, 0.16);
+      }
+
+      .filter-problem-row.is-selected:hover {
+        background-color: rgba(37, 99, 235, 0.24);
+      }
+
+      .filter-problem-item {
+        flex: 1 1 auto;
+        min-width: 0;
         text-align: left;
         background: transparent;
         border: none;
-        border-bottom: 1px solid var(--slate-800);
-        padding: 10px 12px;
+        padding: 10px 6px 10px 12px;
         display: flex;
         align-items: flex-start;
         gap: 10px;
         cursor: pointer;
         color: var(--text-primary);
         font-family: var(--font-body);
-        transition: background-color 120ms ease;
       }
 
-      .search-result-item:last-child {
-        border-bottom: none;
+      .filter-pick-box {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        border: 1.5px solid var(--slate-600);
+        background-color: var(--slate-900);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+        transition: background-color 120ms ease, border-color 120ms ease;
       }
 
-      .search-result-item:hover,
-      .search-result-item.is-highlighted {
-        background-color: var(--slate-800);
+      .filter-problem-row.is-selected .filter-pick-box {
+        background-color: var(--blue-600);
+        border-color: var(--blue-400);
       }
 
-      .search-result-nr {
+      .filter-problem-nr {
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: 0.74rem;
+        font-weight: 700;
         color: var(--blue-300);
         background-color: rgba(59, 130, 246, 0.14);
         border: 1px solid rgba(59, 130, 246, 0.28);
         border-radius: 6px;
         padding: 2px 7px;
+        min-width: 40px;
+        text-align: center;
         flex-shrink: 0;
         margin-top: 1px;
       }
 
-      .search-result-text {
-        font-size: 0.8125rem;
-        line-height: 1.45;
+      .filter-problem-row.is-done .filter-problem-nr {
+        color: #6ee7b7;
+        background-color: rgba(16, 185, 129, 0.14);
+        border-color: rgba(16, 185, 129, 0.32);
+      }
+
+      .filter-problem-main {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .filter-problem-text {
+        font-size: 0.82rem;
+        line-height: 1.42;
         color: var(--slate-200);
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -404,67 +804,66 @@
         overflow: hidden;
       }
 
-      .search-empty {
-        padding: 16px 14px;
-        font-size: 0.8125rem;
-        color: var(--text-muted);
-        text-align: center;
-      }
-
-      /* Tweede rij onderin header: Horizontale filterbalk met pill-knoppen */
-      .category-bar {
-        width: 100%;
-        padding: 0 12px 10px;
+      .filter-problem-meta {
+        margin-top: 3px;
         display: flex;
         align-items: center;
+        gap: 8px;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+
+      .filter-current-tag {
+        color: var(--blue-300);
+        font-weight: 700;
+      }
+
+      .filter-row-right {
+        display: inline-flex;
+        align-items: center;
         gap: 6px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-
-      .category-bar::-webkit-scrollbar {
-        display: none;
-      }
-
-      @media (min-width: 640px) {
-        .category-bar {
-          padding: 0 20px 10px;
-        }
-      }
-
-      .cat-btn {
-        appearance: none;
-        border: 1px solid transparent;
-        background-color: var(--slate-800);
-        color: var(--slate-300);
-        font-family: var(--font-body);
-        font-size: 0.75rem;
-        font-weight: 600;
-        line-height: 1;
-        min-height: 32px;
-        padding: 6px 12px;
-        border-radius: 9999px;
-        white-space: nowrap;
         flex-shrink: 0;
+      }
+
+      .filter-done-check {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background-color: rgba(16, 185, 129, 0.18);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        color: #34d399;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .filter-open-now-btn {
+        appearance: none;
+        border: 1px solid var(--slate-700);
+        background-color: var(--slate-900);
+        color: var(--text-secondary);
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 6px;
         cursor: pointer;
-        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
-          color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+        white-space: nowrap;
+        transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
       }
 
-      .cat-btn:hover {
-        background-color: var(--slate-700);
-        color: #ffffff;
-      }
-
-      .cat-btn:focus-visible {
-        outline: 2px solid var(--blue-500);
-        outline-offset: 2px;
-      }
-
-      .cat-btn.is-active {
+      .filter-open-now-btn:hover {
         background-color: var(--blue-600);
+        border-color: var(--blue-500);
         color: #ffffff;
+      }
+
+      .search-empty {
+        padding: 18px 14px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        text-align: center;
       }
 
       /* Knoppen */
@@ -568,6 +967,41 @@
         line-height: 1.4;
       }
 
+      .intro-banner-chips {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+
+      .intro-filter-chip {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background-color: rgba(15, 23, 42, 0.35);
+        padding: 5px 10px;
+        border-radius: var(--radius-md);
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease;
+      }
+
+      .intro-filter-chip:hover {
+        background-color: rgba(15, 23, 42, 0.55);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      .intro-filter-chip:empty {
+        display: none;
+      }
+
       .intro-stat-chip {
         background-color: rgba(255, 255, 255, 0.15);
         padding: 5px 11px;
@@ -593,7 +1027,7 @@
       /* Linkerkolom: Opgave + Binas/IEC SVG + Voortgang */
       .problem-column {
         position: sticky;
-        top: 112px;
+        top: 76px;
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -1306,17 +1740,6 @@
         .topbar-actions {
           width: 100%;
         }
-
-        .search-wrap {
-          flex: 1 1 180px;
-          width: auto;
-        }
-
-        .search-results {
-          left: 0;
-          right: auto;
-          width: 100%;
-        }
       }
 
       .sr-only {
@@ -1466,8 +1889,8 @@
 
       .report-badge-count {
         position: absolute;
-        top: -6px;
-        right: -6px;
+        top: -2px;
+        right: -4px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1786,7 +2209,7 @@
               title="Voortgang openen (.nask)"
               aria-label="Voortgang openen"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H8a2 2 0 0 0-1.9 1.37L3.5 19A2 2 0 0 1 2 17.1V6z" />
                 <path d="M5.5 19h14.1a2 2 0 0 0 1.93-1.48l1.6-6A1.5 1.5 0 0 0 21.68 10H8a2 2 0 0 0-1.9 1.37L4 17.5A1.5 1.5 0 0 0 5.5 19z" />
               </svg>
@@ -1798,11 +2221,12 @@
               title="Voortgang opslaan als (.nask)"
               aria-label="Voortgang opslaan als"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
                 <polyline points="17 21 17 13 7 13 7 21" />
                 <polyline points="7 3 7 8 15 8" />
               </svg>
+              <span class="save-unsaved-dot" aria-hidden="true"></span>
             </button>
             <button
               type="button"
@@ -1811,43 +2235,29 @@
               title="Afdrukken / Downloaden (PDF of PNG)"
               aria-label="Afdrukken of oefenrapport downloaden als PDF of PNG"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 6 2 18 2 18 9" />
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                 <rect x="6" y="14" width="12" height="8" />
               </svg>
               <span class="report-badge-count" id="report-btn-count"></span>
             </button>
+            <button
+              type="button"
+              class="icon-tool-btn"
+              id="filter-open-btn"
+              title="Filteren op categorie of opgave kiezen"
+              aria-label="Filteren op categorie of opgave kiezen"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+              </svg>
+              <span class="filter-active-dot" aria-hidden="true"></span>
+            </button>
             <input type="file" id="progress-file-input" accept=".nask,.json,application/json" class="sr-only" aria-label="Voortgangsbestand kiezen" />
           </div>
         </div>
         <div class="topbar-actions">
-          <div class="search-wrap" id="search-wrap">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </span>
-            <input
-              type="search"
-              id="problem-search"
-              class="search-input"
-              placeholder="Zoek opgave (bijv. led, 14, kV)..."
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Zoek een opgave"
-              aria-expanded="false"
-              aria-controls="search-results"
-            />
-            <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Zoekveld wissen">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-            <div class="search-results" id="search-results" role="listbox" aria-label="Zoekresultaten"></div>
-          </div>
           <button type="button" class="btn btn-secondary" id="custom-problem-btn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 20h9" />
@@ -1866,8 +2276,6 @@
           </button>
         </div>
       </div>
-
-      <nav class="category-bar" id="category-bar" aria-label="Oefencategorie kiezen"></nav>
     </header>
 
     <main class="page-shell">
@@ -1876,8 +2284,11 @@
           <p class="intro-banner-title">Rekenopgaven stap voor stap oplossen</p>
           <p class="intro-banner-desc">Werk elke opgave uit volgens het vaste stappenplan: gevraagd, gegeven &amp; omrekenen, formule, invullen en berekenen.</p>
         </div>
-        <div class="intro-stat-chip" aria-live="polite">
-          Afgerond: <span id="solved-count">0</span>
+        <div class="intro-banner-chips">
+          <button type="button" class="intro-filter-chip" id="active-filter-chip" title="Filter aanpassen of wissen"></button>
+          <div class="intro-stat-chip" aria-live="polite">
+            Afgerond: <span id="solved-count">0</span>
+          </div>
         </div>
       </section>
 
@@ -2071,6 +2482,84 @@
             </svg>
             Opslaan (.nask)
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Filteren op categorie en specifieke opgave kiezen -->
+    <div class="modal-overlay" id="filter-modal" role="dialog" aria-modal="true" aria-labelledby="filter-modal-title">
+      <div class="modal-card filter-modal-card animate-in">
+        <div class="modal-header">
+          <h2 class="modal-title" id="filter-modal-title">Filteren &amp; opgave kiezen</h2>
+          <button type="button" class="modal-close-btn" id="filter-modal-close" aria-label="Venster sluiten">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="filter-controls-row">
+            <div class="filter-cat-dropdown" id="filter-cat-dropdown">
+              <button
+                type="button"
+                class="filter-cat-trigger"
+                id="filter-cat-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="filter-cat-menu"
+              >
+                <span class="filter-cat-trigger-text" id="filter-cat-trigger-label">Alle onderwerpen</span>
+                <svg class="filter-cat-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="filter-cat-menu" id="filter-cat-menu" role="listbox" aria-multiselectable="true" aria-label="Categorieën kiezen"></div>
+            </div>
+
+            <div class="filter-search-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="filter-search-input"
+                class="search-input"
+                placeholder="Zoek op nummer, woord of eenheid (bijv. 14, led, kWh)..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Zoek een opgave"
+              />
+              <button type="button" class="search-clear-btn" id="filter-search-clear" aria-label="Zoekveld wissen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <label class="filter-hide-done-label">
+              <input type="checkbox" id="filter-hide-done" />
+              Nog niet gemaakt
+            </label>
+          </div>
+
+          <div class="filter-selection-bar" id="filter-selection-bar" aria-live="polite"></div>
+
+          <div class="filter-list-box">
+            <div class="filter-list-head" id="filter-list-head"></div>
+            <div class="filter-list-scroll" id="filter-problem-list" role="listbox" aria-multiselectable="true" aria-label="Gefilterde opgaven"></div>
+          </div>
+        </div>
+        <div class="modal-footer modal-footer-split">
+          <button type="button" class="btn btn-secondary" id="filter-reset-btn">Filter wissen</button>
+          <div class="modal-footer-group">
+            <button type="button" class="btn btn-secondary" id="filter-close-btn">Sluiten</button>
+            <button type="button" class="btn btn-primary" id="filter-random-btn">Start opgave uit selectie</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3844,6 +4333,7 @@
         const STORAGE_LOG_KEY = 'vmbo4_elektriciteit_log_v1';
         const STORAGE_STUDENT_KEY = 'vmbo4_elektriciteit_student_v1';
         const STORAGE_SESSION_KEY = 'vmbo4_elektriciteit_session_v1';
+        const STORAGE_SAVE_META_KEY = 'vmbo4_elektriciteit_save_meta_v1';
 
         const CATEGORIES = [
           { id: 'all', label: 'Alles door elkaar (Toetsmix)' },
@@ -3867,7 +4357,8 @@
         };
 
         const state = {
-          selectedCategory: 'all',
+          selectedCategories: [], // leeg = 'all' (Alles door elkaar), anders 1 of meer categorie-ID's
+          selectedProblemIds: [], // optioneel: specifieke aangevinkte opgaven (ook uit meerdere categorieën)
           problemIndexCounter: 0,
           solvedCount: loadSolvedCount(),
           practiceLog: loadPracticeLog(),
@@ -3949,7 +4440,9 @@
           const prob = state.currentProblem;
           if (!prob) return null;
           return {
-            selectedCategory: state.selectedCategory,
+            selectedCategory: state.selectedCategories.length === 1 ? state.selectedCategories[0] : 'all',
+            selectedCategories: state.selectedCategories.slice(),
+            selectedProblemIds: state.selectedProblemIds.slice(),
             problemId: prob.isCustom ? null : prob.id,
             customProblem: prob.isCustom ? prob : null,
             activeStep: state.activeStep,
@@ -3974,6 +4467,97 @@
           };
         }
 
+        function computeWorkSignature() {
+          const prob = state.currentProblem;
+          const lastLogTs = state.practiceLog.length > 0 ? state.practiceLog[state.practiceLog.length - 1].timestamp : '';
+          return JSON.stringify({
+            solvedCount: state.solvedCount,
+            logLen: state.practiceLog.length,
+            lastLogTs,
+            probKey: prob ? (prob.isCustom ? `custom:${prob.text}` : prob.id) : '',
+            activeStep: state.activeStep,
+            step1Val: state.step1Val || '',
+            step2Rows: Array.isArray(state.step2Rows)
+              ? state.step2Rows.map((r) => `${r.qty || ''}|${r.val || ''}|${r.unit || ''}`)
+              : [],
+            step3Val: state.step3Val || '',
+            step4Vals: Array.isArray(state.step4Vals) ? state.step4Vals : [],
+            step5Num: state.step5Num || '',
+            step5Unit: state.step5Unit || ''
+          });
+        }
+
+        function hasAnyStudentWork() {
+          if (state.solvedCount > 0 || state.practiceLog.length > 0) return true;
+          if (state.activeStep > 1) return true;
+          if (state.step1Val || state.step3Val || state.step5Num || state.step5Unit) return true;
+          if (Array.isArray(state.step2Rows) && state.step2Rows.some((r) => r.qty || r.val || r.unit)) return true;
+          if (Array.isArray(state.step4Vals) && state.step4Vals.some((v) => String(v || '').trim() !== '')) return true;
+          return false;
+        }
+
+        function loadSavedFileMeta() {
+          try {
+            const raw = localStorage.getItem(STORAGE_SAVE_META_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.signature === 'string') return parsed;
+            return null;
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function markWorkAsSavedToFile(filename) {
+          try {
+            const meta = {
+              signature: computeWorkSignature(),
+              filename: String(filename || 'voortgang.nask'),
+              savedAt: new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_SAVE_META_KEY, JSON.stringify(meta));
+          } catch (_) {
+            // Ignore storage restrictions
+          }
+          updateSaveButtonVisual();
+        }
+
+        function clearSavedFileMeta() {
+          try {
+            localStorage.removeItem(STORAGE_SAVE_META_KEY);
+          } catch (_) {
+            // Ignore storage restrictions
+          }
+          updateSaveButtonVisual();
+        }
+
+        function updateSaveButtonVisual() {
+          const saveBtn = document.getElementById('file-save-btn');
+          if (!saveBtn) return;
+
+          const meta = loadSavedFileMeta();
+          const currentSig = computeWorkSignature();
+          const hasWork = hasAnyStudentWork();
+
+          saveBtn.classList.remove('is-saved', 'is-unsaved');
+
+          if (meta && meta.signature === currentSig && (hasWork || meta.filename)) {
+            saveBtn.classList.add('is-saved');
+            const label = `Opgeslagen als ${meta.filename} — klik om opnieuw op te slaan`;
+            saveBtn.title = label;
+            saveBtn.setAttribute('aria-label', label);
+          } else if (hasWork) {
+            saveBtn.classList.add('is-unsaved');
+            const label = 'Nog niet opgeslagen als .nask-bestand — klik om op te slaan';
+            saveBtn.title = label;
+            saveBtn.setAttribute('aria-label', label);
+          } else {
+            const label = 'Voortgang opslaan als (.nask)';
+            saveBtn.title = label;
+            saveBtn.setAttribute('aria-label', label);
+          }
+        }
+
         function saveSessionSnapshot() {
           try {
             const snap = buildSessionSnapshot();
@@ -3982,6 +4566,7 @@
           } catch (_) {
             // Ignore storage restrictions
           }
+          updateSaveButtonVisual();
         }
 
         function clearSavedSession() {
@@ -4010,8 +4595,23 @@
           }
           if (!prob) return false;
 
-          const validCat = CATEGORIES.some((c) => c.id === snap.selectedCategory) ? snap.selectedCategory : 'all';
-          state.selectedCategory = validCat;
+          if (Array.isArray(snap.selectedCategories)) {
+            state.selectedCategories = snap.selectedCategories.filter(
+              (cid) => cid !== 'all' && CATEGORIES.some((c) => c.id === cid)
+            );
+          } else if (typeof snap.selectedCategory === 'string' && snap.selectedCategory !== 'all' && CATEGORIES.some((c) => c.id === snap.selectedCategory)) {
+            state.selectedCategories = [snap.selectedCategory];
+          } else {
+            state.selectedCategories = [];
+          }
+
+          if (Array.isArray(snap.selectedProblemIds)) {
+            const validIds = new Set(PROBLEMS.map((p) => p.id));
+            state.selectedProblemIds = Array.from(new Set(snap.selectedProblemIds.filter((id) => validIds.has(id))));
+          } else {
+            state.selectedProblemIds = [];
+          }
+
           state.deck = [];
           state.currentProblem = prob;
 
@@ -4187,16 +4787,41 @@
         }
 
         function getFilteredProblems(categoryId) {
-          if (categoryId === 'all') return PROBLEMS;
+          if (!categoryId || categoryId === 'all') return PROBLEMS;
           if (categoryId === 'conversions') {
             return PROBLEMS.filter((p) => p.givens.some((g) => g.converted));
           }
           return PROBLEMS.filter((p) => p.family === categoryId);
         }
 
-        function buildBalancedDeck(excludeId, categoryId) {
-          const pool = getFilteredProblems(categoryId || state.selectedCategory);
-          // Group by formulaId so student encounters wide variety across all variations in this category
+        function getFilteredProblemsForCategories(catIds) {
+          if (!Array.isArray(catIds) || catIds.length === 0) return PROBLEMS;
+          const seen = new Set();
+          const result = [];
+          PROBLEMS.forEach((p) => {
+            const matches = catIds.some((cid) =>
+              cid === 'conversions' ? p.givens.some((g) => g.converted) : p.family === cid
+            );
+            if (matches && !seen.has(p.id)) {
+              seen.add(p.id);
+              result.push(p);
+            }
+          });
+          return result.length > 0 ? result : PROBLEMS;
+        }
+
+        function getActiveProblemPool() {
+          if (Array.isArray(state.selectedProblemIds) && state.selectedProblemIds.length > 0) {
+            const pickedSet = new Set(state.selectedProblemIds);
+            const picked = PROBLEMS.filter((p) => pickedSet.has(p.id));
+            if (picked.length > 0) return picked;
+          }
+          return getFilteredProblemsForCategories(state.selectedCategories);
+        }
+
+        function buildBalancedDeck(excludeId) {
+          const pool = getActiveProblemPool();
+          // Group by formulaId so student encounters wide variety across all variations in this selection
           const byFormula = {};
           pool.forEach((p) => {
             if (!byFormula[p.formulaId]) byFormula[p.formulaId] = [];
@@ -4220,13 +4845,6 @@
             rounds.push(first);
           }
           return rounds;
-        }
-
-        function selectCategory(categoryId) {
-          if (state.selectedCategory === categoryId) return;
-          state.selectedCategory = categoryId;
-          state.deck = [];
-          nextProblem();
         }
 
         PROBLEMS.forEach((p, idx) => {
@@ -4257,7 +4875,7 @@
         function nextProblem() {
           const prevId = state.currentProblem ? state.currentProblem.id : null;
           if (state.deck.length === 0) {
-            state.deck = buildBalancedDeck(prevId, state.selectedCategory);
+            state.deck = buildBalancedDeck(prevId);
           }
           const prob = state.deck.shift();
           loadProblem(prob);
@@ -5137,15 +5755,61 @@
           }
         }
 
-        function renderCategoryBar() {
-          const bar = document.getElementById('category-bar');
-          bar.innerHTML = CATEGORIES.map((cat) => {
-            const isActive = state.selectedCategory === cat.id;
-            return `<button type="button" class="cat-btn ${isActive ? 'is-active' : ''}" data-cat-id="${cat.id}" aria-pressed="${isActive}">${escapeHtml(cat.label)}</button>`;
-          }).join('');
-          bar.querySelectorAll('[data-cat-id]').forEach((btn) => {
-            btn.addEventListener('click', () => selectCategory(btn.dataset.catId));
+        function getCompletedProblemSet() {
+          const done = new Set();
+          state.practiceLog.forEach((entry) => {
+            if (entry && typeof entry.nr === 'string' && entry.nr.startsWith('#')) {
+              done.add(entry.nr);
+            }
           });
+          return done;
+        }
+
+        function describeActiveFilter() {
+          if (state.selectedProblemIds.length > 0) {
+            const picked = PROBLEMS.filter((p) => state.selectedProblemIds.includes(p.id));
+            if (picked.length === 1) return `Opgave #${picked[0].nr}`;
+            if (picked.length <= 3) return picked.map((p) => `#${p.nr}`).join(', ');
+            return `${picked.length} gekozen opgaven`;
+          }
+          if (state.selectedCategories.length === 0) return '';
+          const labels = state.selectedCategories
+            .map((cid) => {
+              const obj = CATEGORIES.find((c) => c.id === cid);
+              return obj ? obj.label : '';
+            })
+            .filter(Boolean);
+          if (labels.length <= 2) return labels.join(' + ');
+          return `${labels.length} onderwerpen`;
+        }
+
+        function updateFilterIndicators() {
+          const filterBtn = document.getElementById('filter-open-btn');
+          const chipEl = document.getElementById('active-filter-chip');
+          const isFiltered = state.selectedProblemIds.length > 0 || state.selectedCategories.length > 0;
+          const filterLabel = describeActiveFilter();
+
+          if (filterBtn) {
+            filterBtn.classList.toggle('is-filtered', isFiltered);
+            const titleText = isFiltered
+              ? `Filter actief: ${filterLabel} — klik om aan te passen`
+              : 'Filteren op categorie of meerdere opgaven kiezen';
+            filterBtn.title = titleText;
+            filterBtn.setAttribute('aria-label', titleText);
+          }
+
+          if (chipEl) {
+            if (isFiltered) {
+              chipEl.innerHTML = `
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                <span>Filter: ${escapeHtml(filterLabel)}</span>
+              `;
+            } else {
+              chipEl.innerHTML = '';
+            }
+          }
         }
 
         function renderAll() {
@@ -5158,35 +5822,35 @@
           document.getElementById('problem-number').textContent = prob.isCustom ? 'Eigen opgave' : `Opgave #${prob.nr}`;
           document.getElementById('problem-text').textContent = prob.text;
           document.getElementById('diagram-canvas').innerHTML = renderDiagramSVG(prob.diagram);
-          renderCategoryBar();
+          updateFilterIndicators();
           renderProgressRail();
           renderSteps();
           saveSessionSnapshot();
         }
 
         /* =====================================================================
-           9. ZOEKFUNCTIE (ZOEKEN OP TEKST, EENHEID OF OPGAVENUMMER)
+           9. FILTER- & OPGAVE-KIEZER MODAL (MEERDERE CATEGORIEËN & OPGAVEN)
            ===================================================================== */
 
-        const searchState = {
+        const filterModalState = {
           query: '',
-          matches: [],
-          highlightedIdx: -1,
-          isOpen: false
+          hideDone: false
         };
 
-        function filterProblemsByQuery(rawQuery) {
-          const q = rawQuery.trim().toLowerCase();
-          if (!q) return PROBLEMS.slice();
+        function filterProblemsInPool(pool, rawQuery, hideDone, doneSet) {
+          const q = String(rawQuery || '').trim().toLowerCase();
           const numClean = q.replace(/^#/, '');
           const exactNr = /^\d+$/.test(numClean) ? Number(numClean) : null;
 
-          return PROBLEMS.filter((p) => {
+          return pool.filter((p) => {
+            if (hideDone && doneSet.has(`#${p.nr}`)) return false;
+            if (!q) return true;
             if (exactNr !== null && p.nr === exactNr) return true;
             const hay = [
               String(p.nr),
               `#${p.nr}`,
               `opgave ${p.nr}`,
+              FAMILY_LABELS[p.family] || '',
               p.text,
               p.diagram && p.diagram.material ? p.diagram.material : '',
               ...p.givens.map((g) => g.rawText)
@@ -5197,128 +5861,363 @@
           });
         }
 
-        function renderSearchDropdown() {
-          const input = document.getElementById('problem-search');
-          const clearBtn = document.getElementById('search-clear-btn');
-          const panel = document.getElementById('search-results');
+        function initFilterModal() {
+          const openBtn = document.getElementById('filter-open-btn');
+          const activeChip = document.getElementById('active-filter-chip');
+          const modal = document.getElementById('filter-modal');
+          const closeBtn = document.getElementById('filter-modal-close');
+          const closeFooterBtn = document.getElementById('filter-close-btn');
+          const resetBtn = document.getElementById('filter-reset-btn');
+          const randomBtn = document.getElementById('filter-random-btn');
+          const catDropdown = document.getElementById('filter-cat-dropdown');
+          const catTrigger = document.getElementById('filter-cat-trigger');
+          const catTriggerLabel = document.getElementById('filter-cat-trigger-label');
+          const catMenu = document.getElementById('filter-cat-menu');
+          const searchInput = document.getElementById('filter-search-input');
+          const clearSearchBtn = document.getElementById('filter-search-clear');
+          const hideDoneCheck = document.getElementById('filter-hide-done');
+          const selectionBar = document.getElementById('filter-selection-bar');
+          const listHead = document.getElementById('filter-list-head');
+          const listEl = document.getElementById('filter-problem-list');
 
-          clearBtn.classList.toggle('is-visible', searchState.query.length > 0);
-          input.setAttribute('aria-expanded', String(searchState.isOpen));
-          panel.classList.toggle('is-open', searchState.isOpen);
+          let catDropdownOpen = false;
 
-          if (!searchState.isOpen) return;
-
-          const list = searchState.matches;
-          const headText = searchState.query.trim()
-            ? `${list.length} ${list.length === 1 ? 'opgave' : 'opgaven'} gevonden`
-            : `Alle ${list.length} opgaven — typ om te filteren`;
-
-          if (list.length === 0) {
-            panel.innerHTML = `
-              <div class="search-results-head">${escapeHtml(headText)}</div>
-              <div class="search-empty">Geen opgaven gevonden voor "${escapeHtml(searchState.query.trim())}".</div>
-            `;
-            return;
+          function setCatDropdownOpen(isOpen) {
+            catDropdownOpen = Boolean(isOpen);
+            catDropdown.classList.toggle('is-open', catDropdownOpen);
+            catTrigger.setAttribute('aria-expanded', String(catDropdownOpen));
           }
 
-          const itemsHtml = list
-            .map((p, idx) => {
-              const hl = idx === searchState.highlightedIdx ? 'is-highlighted' : '';
+          function toggleProblemSelection(problemId) {
+            const idx = state.selectedProblemIds.indexOf(problemId);
+            if (idx >= 0) {
+              state.selectedProblemIds.splice(idx, 1);
+            } else {
+              state.selectedProblemIds.push(problemId);
+            }
+            state.deck = [];
+            updateFilterIndicators();
+            saveSessionSnapshot();
+            renderFilterModal();
+          }
+
+          function renderFilterModal() {
+            const doneSet = getCompletedProblemSet();
+            const activeCats = state.selectedCategories;
+            const pickedSet = new Set(state.selectedProblemIds);
+
+            // Knoptekst van de categorie-uitklaplijst
+            if (activeCats.length === 0) {
+              catTriggerLabel.textContent = `Alle onderwerpen (${PROBLEMS.length})`;
+              catTrigger.classList.remove('has-active');
+            } else if (activeCats.length === 1) {
+              const singleCat = CATEGORIES.find((c) => c.id === activeCats[0]);
+              catTriggerLabel.textContent = singleCat ? singleCat.label : '1 onderwerp';
+              catTrigger.classList.add('has-active');
+            } else {
+              catTriggerLabel.textContent = `${activeCats.length} onderwerpen gekozen`;
+              catTrigger.classList.add('has-active');
+            }
+
+            catMenu.innerHTML = CATEGORIES.map((cat, idx) => {
+              const catPool = getFilteredProblems(cat.id);
+              const catDone = catPool.filter((p) => doneSet.has(`#${p.nr}`)).length;
+              const countLabel = catDone > 0 ? `${catDone}/${catPool.length}` : String(catPool.length);
+              const isChecked = cat.id === 'all' ? activeCats.length === 0 : activeCats.includes(cat.id);
+              const divider = idx === 0 ? '<div class="filter-cat-divider" role="separator"></div>' : '';
               return `
-                <button type="button" class="search-result-item ${hl}" role="option" data-problem-id="${p.id}">
-                  <span class="search-result-nr">#${p.nr}</span>
-                  <span class="search-result-text">${escapeHtml(p.text)}</span>
+                <button
+                  type="button"
+                  class="filter-cat-option ${isChecked ? 'is-checked' : ''}"
+                  role="option"
+                  aria-selected="${isChecked}"
+                  data-filter-cat="${cat.id}"
+                >
+                  <span class="filter-cat-check" aria-hidden="true">${isChecked ? iconCheck(11) : ''}</span>
+                  <span class="filter-cat-opt-label">${escapeHtml(cat.label)}</span>
+                  <span class="filter-cat-opt-count">${countLabel}</span>
                 </button>
+                ${divider}
               `;
-            })
-            .join('');
+            }).join('');
 
-          panel.innerHTML = `
-            <div class="search-results-head">${escapeHtml(headText)}</div>
-            ${itemsHtml}
-          `;
-
-          panel.querySelectorAll('[data-problem-id]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const chosen = PROBLEMS.find((p) => p.id === btn.dataset.problemId);
-              if (chosen) {
-                closeSearchDropdown();
-                loadProblem(chosen);
-              }
+            catMenu.querySelectorAll('[data-filter-cat]').forEach((btn) => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const chosenCat = btn.dataset.filterCat;
+                if (chosenCat === 'all') {
+                  state.selectedCategories = [];
+                } else {
+                  const idx = state.selectedCategories.indexOf(chosenCat);
+                  if (idx >= 0) {
+                    state.selectedCategories.splice(idx, 1);
+                  } else {
+                    state.selectedCategories.push(chosenCat);
+                  }
+                }
+                state.deck = [];
+                updateFilterIndicators();
+                saveSessionSnapshot();
+                renderFilterModal();
+              });
             });
-          });
-        }
 
-        function openSearchDropdown() {
-          searchState.matches = filterProblemsByQuery(searchState.query);
-          searchState.highlightedIdx = searchState.matches.length > 0 ? 0 : -1;
-          searchState.isOpen = true;
-          renderSearchDropdown();
-        }
+            clearSearchBtn.classList.toggle('is-visible', filterModalState.query.length > 0);
+            const hasAnyFilter =
+              state.selectedCategories.length > 0 ||
+              state.selectedProblemIds.length > 0 ||
+              filterModalState.query.trim() !== '' ||
+              filterModalState.hideDone;
+            resetBtn.style.visibility = hasAnyFilter ? 'visible' : 'hidden';
 
-        function closeSearchDropdown() {
-          searchState.isOpen = false;
-          searchState.highlightedIdx = -1;
-          renderSearchDropdown();
-        }
+            // Overzichtsbalk met aangevinkte opgaven (ook over categorieën heen)
+            if (state.selectedProblemIds.length > 0) {
+              const pickedProblems = PROBLEMS.filter((p) => pickedSet.has(p.id));
+              const chipsHtml = pickedProblems
+                .map(
+                  (p) =>
+                    `<button type="button" class="filter-sel-chip" data-remove-picked="${p.id}" title="Opgave #${p.nr} uit selectie halen">#${p.nr} ×</button>`
+                )
+                .join('');
+              selectionBar.innerHTML = `
+                <span class="filter-sel-title">Gekozen (${pickedProblems.length}):</span>
+                ${chipsHtml}
+                <button type="button" class="filter-sel-clear" id="filter-clear-picked">Selectie wissen</button>
+              `;
+              selectionBar.querySelectorAll('[data-remove-picked]').forEach((chip) => {
+                chip.addEventListener('click', () => toggleProblemSelection(chip.dataset.removePicked));
+              });
+              const clearPickedBtn = document.getElementById('filter-clear-picked');
+              if (clearPickedBtn) {
+                clearPickedBtn.addEventListener('click', () => {
+                  state.selectedProblemIds = [];
+                  state.deck = [];
+                  updateFilterIndicators();
+                  saveSessionSnapshot();
+                  renderFilterModal();
+                });
+              }
+            } else {
+              selectionBar.innerHTML = '';
+            }
 
-        function initSearch() {
-          const wrap = document.getElementById('search-wrap');
-          const input = document.getElementById('problem-search');
-          const clearBtn = document.getElementById('search-clear-btn');
+            // Dynamisch label op de primaire startknop
+            if (state.selectedProblemIds.length > 0) {
+              const n = state.selectedProblemIds.length;
+              randomBtn.textContent = `Start selectie (${n} ${n === 1 ? 'opgave' : 'opgaven'})`;
+            } else if (state.selectedCategories.length > 1) {
+              randomBtn.textContent = `Start met ${state.selectedCategories.length} onderwerpen`;
+            } else {
+              randomBtn.textContent = 'Start opgave uit selectie';
+            }
 
-          input.addEventListener('focus', () => {
-            openSearchDropdown();
-          });
+            const pool = getFilteredProblemsForCategories(activeCats);
+            const matches = filterProblemsInPool(pool, filterModalState.query, filterModalState.hideDone, doneSet);
+            const poolDoneCount = pool.filter((p) => doneSet.has(`#${p.nr}`)).length;
+            const catSummary =
+              activeCats.length === 0
+                ? 'Alle onderwerpen'
+                : activeCats.length === 1
+                ? (CATEGORIES.find((c) => c.id === activeCats[0]) || {}).label || 'Onderwerp'
+                : `${activeCats.length} onderwerpen gecombineerd`;
 
-          input.addEventListener('input', (e) => {
-            searchState.query = e.target.value;
-            openSearchDropdown();
-          });
+            const allMatchesSelected = matches.length > 0 && matches.every((p) => pickedSet.has(p.id));
+            const toggleAllBtnHtml =
+              matches.length > 0
+                ? `<button type="button" class="filter-head-action" id="filter-toggle-visible">${
+                    allMatchesSelected ? 'Lijst uitvinken' : `Alle ${matches.length} aanvinken`
+                  }</button>`
+                : '';
 
-          input.addEventListener('keydown', (e) => {
-            if (!searchState.isOpen && (e.key === 'ArrowDown' || e.key === 'Enter')) {
-              openSearchDropdown();
+            listHead.innerHTML = `
+              <span>${matches.length} ${matches.length === 1 ? 'opgave' : 'opgaven'} (${escapeHtml(catSummary)})</span>
+              <span class="filter-head-right">
+                <span>${poolDoneCount}/${pool.length} gemaakt</span>
+                ${toggleAllBtnHtml}
+              </span>
+            `;
+
+            const toggleVisibleBtn = document.getElementById('filter-toggle-visible');
+            if (toggleVisibleBtn) {
+              toggleVisibleBtn.addEventListener('click', () => {
+                if (allMatchesSelected) {
+                  const matchIds = new Set(matches.map((p) => p.id));
+                  state.selectedProblemIds = state.selectedProblemIds.filter((id) => !matchIds.has(id));
+                } else {
+                  matches.forEach((p) => {
+                    if (!pickedSet.has(p.id)) state.selectedProblemIds.push(p.id);
+                  });
+                }
+                state.deck = [];
+                updateFilterIndicators();
+                saveSessionSnapshot();
+                renderFilterModal();
+              });
+            }
+
+            if (matches.length === 0) {
+              listEl.innerHTML = `
+                <div class="search-empty">
+                  ${
+                    filterModalState.hideDone && poolDoneCount === pool.length
+                      ? 'Alle opgaven in dit onderwerp zijn al gemaakt! Zet "Alleen nog niet gemaakt" uit om ze opnieuw te oefenen.'
+                      : 'Geen opgaven gevonden voor deze filterkeuze.'
+                  }
+                </div>
+              `;
               return;
             }
-            if (e.key === 'Escape') {
-              closeSearchDropdown();
-              input.blur();
-            } else if (e.key === 'ArrowDown') {
-              e.preventDefault();
-              if (searchState.matches.length > 0) {
-                searchState.highlightedIdx = (searchState.highlightedIdx + 1) % searchState.matches.length;
-                renderSearchDropdown();
-              }
-            } else if (e.key === 'ArrowUp') {
-              e.preventDefault();
-              if (searchState.matches.length > 0) {
-                searchState.highlightedIdx =
-                  (searchState.highlightedIdx - 1 + searchState.matches.length) % searchState.matches.length;
-                renderSearchDropdown();
-              }
-            } else if (e.key === 'Enter') {
-              e.preventDefault();
-              const idx = searchState.highlightedIdx >= 0 ? searchState.highlightedIdx : 0;
-              const chosen = searchState.matches[idx];
-              if (chosen) {
-                closeSearchDropdown();
-                input.blur();
+
+            const currentId = state.currentProblem && !state.currentProblem.isCustom ? state.currentProblem.id : null;
+
+            listEl.innerHTML = matches
+              .map((p) => {
+                const isDone = doneSet.has(`#${p.nr}`);
+                const isSelected = pickedSet.has(p.id);
+                const isCurrent = p.id === currentId;
+                const famLabel = FAMILY_LABELS[p.family] || 'Elektriciteit';
+                return `
+                  <div class="filter-problem-row ${isDone ? 'is-done' : ''} ${isSelected ? 'is-selected' : ''}">
+                    <button
+                      type="button"
+                      class="filter-problem-item"
+                      role="option"
+                      aria-selected="${isSelected}"
+                      data-toggle-problem="${p.id}"
+                    >
+                      <span class="filter-pick-box" aria-hidden="true">${isSelected ? iconCheck(12) : ''}</span>
+                      <span class="filter-problem-nr">#${p.nr}</span>
+                      <div class="filter-problem-main">
+                        <div class="filter-problem-text">${escapeHtml(p.text)}</div>
+                        <div class="filter-problem-meta">
+                          <span>${escapeHtml(famLabel)}</span>
+                          ${isCurrent ? '<span class="filter-current-tag">· Nu geopend</span>' : ''}
+                        </div>
+                      </div>
+                    </button>
+                    <div class="filter-row-right">
+                      ${
+                        isDone
+                          ? `<span class="filter-done-check" title="Al afgerond" aria-label="Al afgerond">${iconCheck(13)}</span>`
+                          : ''
+                      }
+                      <button type="button" class="filter-open-now-btn" data-open-now="${p.id}" title="Opgave #${p.nr} direct openen">Open</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+
+            listEl.querySelectorAll('[data-toggle-problem]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                toggleProblemSelection(btn.dataset.toggleProblem);
+              });
+            });
+
+            listEl.querySelectorAll('[data-open-now]').forEach((btn) => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const chosen = PROBLEMS.find((p) => p.id === btn.dataset.openNow);
+                if (!chosen) return;
+                closeFilterModal();
                 loadProblem(chosen);
-              }
+              });
+            });
+          }
+
+          function openFilterModal() {
+            setCatDropdownOpen(false);
+            searchInput.value = filterModalState.query;
+            hideDoneCheck.checked = filterModalState.hideDone;
+            renderFilterModal();
+            modal.classList.add('is-open');
+            searchInput.focus();
+          }
+
+          function closeFilterModal() {
+            setCatDropdownOpen(false);
+            modal.classList.remove('is-open');
+          }
+
+          catTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setCatDropdownOpen(!catDropdownOpen);
+          });
+
+          openBtn.addEventListener('click', openFilterModal);
+          if (activeChip) activeChip.addEventListener('click', openFilterModal);
+          closeBtn.addEventListener('click', closeFilterModal);
+          closeFooterBtn.addEventListener('click', closeFilterModal);
+
+          searchInput.addEventListener('input', (e) => {
+            filterModalState.query = e.target.value;
+            renderFilterModal();
+          });
+
+          clearSearchBtn.addEventListener('click', () => {
+            filterModalState.query = '';
+            searchInput.value = '';
+            renderFilterModal();
+            searchInput.focus();
+          });
+
+          hideDoneCheck.addEventListener('change', (e) => {
+            filterModalState.hideDone = Boolean(e.target.checked);
+            renderFilterModal();
+          });
+
+          resetBtn.addEventListener('click', () => {
+            setCatDropdownOpen(false);
+            filterModalState.query = '';
+            filterModalState.hideDone = false;
+            searchInput.value = '';
+            hideDoneCheck.checked = false;
+            state.selectedCategories = [];
+            state.selectedProblemIds = [];
+            state.deck = [];
+            updateFilterIndicators();
+            saveSessionSnapshot();
+            renderFilterModal();
+          });
+
+          randomBtn.addEventListener('click', () => {
+            const doneSet = getCompletedProblemSet();
+            state.deck = [];
+            const activePool = getActiveProblemPool();
+            const candidatesPool =
+              state.selectedProblemIds.length > 0
+                ? activePool
+                : filterProblemsInPool(activePool, filterModalState.query, filterModalState.hideDone, doneSet);
+            const poolToPick = candidatesPool.length > 0 ? candidatesPool : activePool;
+            const unfinished = poolToPick.filter((p) => !doneSet.has(`#${p.nr}`));
+            const candidates = unfinished.length > 0 ? unfinished : poolToPick;
+            closeFilterModal();
+            if (candidates.length > 0) {
+              const currentId = state.currentProblem ? state.currentProblem.id : null;
+              const nonCurrent = candidates.filter((p) => p.id !== currentId);
+              const pickFrom = nonCurrent.length > 0 ? nonCurrent : candidates;
+              const chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+              loadProblem(chosen);
+            } else {
+              nextProblem();
             }
           });
 
-          clearBtn.addEventListener('click', () => {
-            searchState.query = '';
-            input.value = '';
-            openSearchDropdown();
-            input.focus();
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              closeFilterModal();
+            } else if (catDropdownOpen && !catDropdown.contains(e.target)) {
+              setCatDropdownOpen(false);
+            }
           });
 
-          document.addEventListener('click', (e) => {
-            if (!wrap.contains(e.target)) {
-              closeSearchDropdown();
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+              if (catDropdownOpen) {
+                setCatDropdownOpen(false);
+              } else {
+                closeFilterModal();
+              }
             }
           });
         }
@@ -6574,6 +7473,7 @@
             state.solvedCount = 0;
             saveSolvedCount(0);
             clearSavedSession();
+            clearSavedFileMeta();
             document.getElementById('solved-count').textContent = '0';
             const repCountEl = document.getElementById('report-btn-count');
             if (repCountEl) repCountEl.textContent = '';
@@ -6672,8 +7572,10 @@
                 await writable.write(blob);
                 await writable.close();
                 savedViaPicker = true;
+                const savedName = handle.name || filename;
+                markWorkAsSavedToFile(savedName);
                 closeSaveAsModal();
-                showAppToast('success', `Opgeslagen als ${handle.name || filename}`, 'Je kunt dit .nask-bestand later weer openen om verder te gaan.');
+                showAppToast('success', `Opgeslagen als ${savedName}`, 'Je kunt dit .nask-bestand later weer openen om verder te gaan.');
                 return;
               } catch (err) {
                 if (err && err.name === 'AbortError') return;
@@ -6682,6 +7584,7 @@
 
             if (!savedViaPicker) {
               triggerBlobDownload(blob, filename);
+              markWorkAsSavedToFile(filename);
               closeSaveAsModal();
               showAppToast('success', `Opgeslagen als ${filename}`, 'Bewaar dit bestand op je apparaat of in je eigen Google Drive.');
             }
@@ -6696,6 +7599,7 @@
                 showAppToast('error', 'Kon bestand niet openen', res.error);
                 return;
               }
+              markWorkAsSavedToFile(file.name);
               const countText = `${res.count} ${res.count === 1 ? 'afgeronde opgave' : 'afgeronde opgaven'} geladen`;
               showAppToast(
                 'success',
@@ -6765,13 +7669,14 @@
            ===================================================================== */
 
         document.getElementById('new-problem-btn').addEventListener('click', nextProblem);
-        initSearch();
+        initFilterModal();
         initCustomProblemModal();
         initReportModal();
         initFileTools();
         if (!loadAndRestoreSavedSession()) {
           nextProblem();
         }
+        updateSaveButtonVisual();
       })();
     </script>
   </body>
