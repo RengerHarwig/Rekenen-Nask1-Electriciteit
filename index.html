@@ -2133,14 +2133,17 @@
       /* Modal / Pop-up (altijd passend op elk scherm, verplaatsbaar en van grootte te veranderen) */
       .modal-overlay {
         position: fixed;
-        inset: 0;
+        top: var(--topbar-h, 72px);
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 60;
-        background-color: rgba(2, 6, 23, 0.78);
-        backdrop-filter: blur(4px);
+        background-color: rgba(2, 6, 23, 0.72);
+        backdrop-filter: blur(3px);
         display: none;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        padding: 12px;
+        padding: 10px 12px 12px;
       }
 
       .modal-overlay.is-open {
@@ -2153,8 +2156,8 @@
         flex-direction: column;
         width: 100%;
         max-width: min(600px, calc(100vw - 24px));
-        max-height: calc(100vh - 24px);
-        max-height: calc(100dvh - 24px);
+        max-height: calc(100vh - var(--topbar-h, 72px) - 22px);
+        max-height: calc(100dvh - var(--topbar-h, 72px) - 22px);
         min-width: min(320px, calc(100vw - 24px));
         min-height: 220px;
         background-color: var(--slate-900);
@@ -2165,11 +2168,10 @@
       }
 
       .modal-card.is-floating {
-        position: fixed;
+        position: absolute;
         margin: 0;
-        max-width: calc(100vw - 16px);
-        max-height: calc(100vh - 16px);
-        max-height: calc(100dvh - 16px);
+        max-width: calc(100% - 16px);
+        max-height: calc(100% - 16px);
         animation: none;
       }
 
@@ -13582,10 +13584,35 @@
           }
         }
 
-        // Maak alle modale vensters verplaatsbaar (slepen aan de titelbalk), schaalbaar en altijd passend in het scherm
+        // Maak alle modale vensters verplaatsbaar (slepen aan de titelbalk), schaalbaar en altijd net onder de bovenste balk passend
         function initWindowableModals() {
           const overlays = Array.from(document.querySelectorAll('.modal-overlay'));
+          const topbarEl = document.querySelector('.topbar');
           const clampers = [];
+
+          function syncTopbarHeight() {
+            const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+            let topbarBottom = 0;
+            if (topbarEl && typeof topbarEl.getBoundingClientRect === 'function') {
+              const rect = topbarEl.getBoundingClientRect();
+              topbarBottom = Math.max(0, Math.round(rect.bottom));
+            }
+            const safeTop = Math.min(topbarBottom, Math.round(vh * 0.45));
+            if (document.documentElement && document.documentElement.style && document.documentElement.style.setProperty) {
+              document.documentElement.style.setProperty('--topbar-h', `${safeTop}px`);
+            }
+            return safeTop;
+          }
+
+          syncTopbarHeight();
+
+          if (topbarEl && typeof ResizeObserver !== 'undefined') {
+            const topbarObserver = new ResizeObserver(() => {
+              syncTopbarHeight();
+              clampers.forEach((fn) => fn());
+            });
+            topbarObserver.observe(topbarEl);
+          }
 
           overlays.forEach((overlay) => {
             const card = overlay.querySelector('.modal-card');
@@ -13613,7 +13640,7 @@
               wrap.appendChild(titleEl);
             }
             if (!header.title) {
-              header.title = 'Sleep om te verplaatsen · Dubbelklik om te centreren';
+              header.title = 'Sleep om te verplaatsen · Dubbelklik om terug te zetten';
             }
 
             // Voeg formaat-grepen (rechterrand, onderrand, hoek rechtsonder) toe
@@ -13648,17 +13675,24 @@
             let suppressBackdropUntil = 0;
 
             function getViewportBounds() {
-              const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
-              const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+              const overlayRect =
+                typeof overlay.getBoundingClientRect === 'function'
+                  ? overlay.getBoundingClientRect()
+                  : { left: 0, top: syncTopbarHeight(), width: window.innerWidth || 1024, height: (window.innerHeight || 768) - syncTopbarHeight() };
+              const ow = overlayRect.width || window.innerWidth || document.documentElement.clientWidth || 1024;
+              const oh = overlayRect.height || Math.max(220, (window.innerHeight || 768) - syncTopbarHeight());
               const margin = 8;
+              const maxW = Math.max(280, ow - margin * 2);
+              const maxH = Math.max(200, oh - margin * 2);
               return {
-                vw,
-                vh,
+                overlayRect,
+                ow,
+                oh,
                 margin,
-                maxW: Math.max(280, vw - margin * 2),
-                maxH: Math.max(200, vh - margin * 2),
-                minW: Math.min(320, Math.max(260, vw - margin * 2)),
-                minH: Math.min(220, Math.max(180, vh - margin * 2))
+                maxW,
+                maxH,
+                minW: Math.min(320, maxW),
+                minH: Math.min(220, maxH)
               };
             }
 
@@ -13673,10 +13707,10 @@
 
               const nextW = Math.min(Math.max(curW, b.minW), b.maxW);
               const nextH = Math.min(Math.max(curH, b.minH), b.maxH);
-              const baseL = Number.isFinite(curL) ? curL : rect.left;
-              const baseT = Number.isFinite(curT) ? curT : rect.top;
-              const nextL = Math.min(Math.max(b.margin, baseL), Math.max(b.margin, b.vw - nextW - b.margin));
-              const nextT = Math.min(Math.max(b.margin, baseT), Math.max(b.margin, b.vh - nextH - b.margin));
+              const baseL = Number.isFinite(curL) ? curL : rect.left - b.overlayRect.left;
+              const baseT = Number.isFinite(curT) ? curT : rect.top - b.overlayRect.top;
+              const nextL = Math.min(Math.max(b.margin, baseL), Math.max(b.margin, b.ow - nextW - b.margin));
+              const nextT = Math.min(Math.max(b.margin, baseT), Math.max(b.margin, b.oh - nextH - b.margin));
 
               card.style.width = `${Math.round(nextW)}px`;
               card.style.height = `${Math.round(nextH)}px`;
@@ -13706,7 +13740,7 @@
               true
             );
 
-            // Dubbelklik op titelbalk zet venster terug naar standaard gecentreerde maat
+            // Dubbelklik op titelbalk zet venster terug naar standaard maat net onder de topbalk
             header.addEventListener('dblclick', (e) => {
               if (e.target.closest('button, a, input, select, textarea')) return;
               resetCardLayout();
@@ -13719,14 +13753,17 @@
 
               const startX = e.clientX;
               const startY = e.clientY;
+              const initBounds = getViewportBounds();
               const startRect = card.getBoundingClientRect();
+              const startLeft = startRect.left - initBounds.overlayRect.left;
+              const startTop = startRect.top - initBounds.overlayRect.top;
               let moved = false;
 
               function activateFloating() {
                 if (!card.classList.contains('is-floating')) {
                   card.classList.add('is-floating');
-                  card.style.left = `${Math.round(startRect.left)}px`;
-                  card.style.top = `${Math.round(startRect.top)}px`;
+                  card.style.left = `${Math.round(startLeft)}px`;
+                  card.style.top = `${Math.round(startTop)}px`;
                   card.style.width = `${Math.round(startRect.width)}px`;
                   card.style.height = `${Math.round(startRect.height)}px`;
                 }
@@ -13745,8 +13782,8 @@
                 const b = getViewportBounds();
                 const w = parseFloat(card.style.width) || startRect.width;
                 const h = parseFloat(card.style.height) || startRect.height;
-                const nextL = Math.min(Math.max(b.margin, startRect.left + dx), Math.max(b.margin, b.vw - w - b.margin));
-                const nextT = Math.min(Math.max(b.margin, startRect.top + dy), Math.max(b.margin, b.vh - h - b.margin));
+                const nextL = Math.min(Math.max(b.margin, startLeft + dx), Math.max(b.margin, b.ow - w - b.margin));
+                const nextT = Math.min(Math.max(b.margin, startTop + dy), Math.max(b.margin, b.oh - h - b.margin));
                 card.style.left = `${Math.round(nextL)}px`;
                 card.style.top = `${Math.round(nextT)}px`;
               }
@@ -13776,19 +13813,24 @@
                 const mode = handle.dataset.resize;
                 const startX = e.clientX;
                 const startY = e.clientY;
+                const initBounds = getViewportBounds();
                 const startRect = card.getBoundingClientRect();
+                const startLeft = startRect.left - initBounds.overlayRect.left;
+                const startTop = startRect.top - initBounds.overlayRect.top;
 
                 if (!card.classList.contains('is-floating')) {
                   card.classList.add('is-floating');
-                  card.style.left = `${Math.round(startRect.left)}px`;
-                  card.style.top = `${Math.round(startRect.top)}px`;
+                  card.style.left = `${Math.round(startLeft)}px`;
+                  card.style.top = `${Math.round(startTop)}px`;
                   card.style.width = `${Math.round(startRect.width)}px`;
                   card.style.height = `${Math.round(startRect.height)}px`;
                 }
                 card.classList.add('is-resized', 'is-dragging');
 
-                const fixedLeft = parseFloat(card.style.left) || startRect.left;
-                const fixedTop = parseFloat(card.style.top) || startRect.top;
+                const fixedLeft = parseFloat(card.style.left);
+                const fixedTop = parseFloat(card.style.top);
+                const baseLeft = Number.isFinite(fixedLeft) ? fixedLeft : startLeft;
+                const baseTop = Number.isFinite(fixedTop) ? fixedTop : startTop;
 
                 function onMove(ev) {
                   ev.preventDefault();
@@ -13797,12 +13839,12 @@
                   const dy = ev.clientY - startY;
 
                   if (mode === 'e' || mode === 'se') {
-                    const maxAllowedW = Math.max(b.minW, b.vw - fixedLeft - b.margin);
+                    const maxAllowedW = Math.max(b.minW, b.ow - baseLeft - b.margin);
                     const nextW = Math.min(Math.max(b.minW, startRect.width + dx), maxAllowedW);
                     card.style.width = `${Math.round(nextW)}px`;
                   }
                   if (mode === 's' || mode === 'se') {
-                    const maxAllowedH = Math.max(b.minH, b.vh - fixedTop - b.margin);
+                    const maxAllowedH = Math.max(b.minH, b.oh - baseTop - b.margin);
                     const nextH = Math.min(Math.max(b.minH, startRect.height + dy), maxAllowedH);
                     card.style.height = `${Math.round(nextH)}px`;
                   }
@@ -13822,11 +13864,23 @@
               });
             });
 
-            // Houd zwevende vensters binnen het scherm zodra ze opnieuw worden geopend
+            // Positioneer elk venster bij openen net onder de topbalk en sluit eventuele andere open vensters
+            let wasOpen = overlay.classList.contains('is-open');
             if (typeof MutationObserver !== 'undefined') {
               const observer = new MutationObserver(() => {
-                if (overlay.classList.contains('is-open')) {
-                  requestAnimationFrame(clampFloatingCard);
+                const isOpen = overlay.classList.contains('is-open');
+                if (isOpen && !wasOpen) {
+                  wasOpen = true;
+                  syncTopbarHeight();
+                  resetCardLayout();
+                  overlays.forEach((other) => {
+                    if (other !== overlay && other.classList.contains('is-open')) {
+                      other.classList.remove('is-open');
+                    }
+                  });
+                } else if (!isOpen && wasOpen) {
+                  wasOpen = false;
+                  resetCardLayout();
                 }
               });
               observer.observe(overlay, { attributes: true, attributeFilter: ['class'] });
@@ -13834,6 +13888,7 @@
           });
 
           window.addEventListener('resize', () => {
+            syncTopbarHeight();
             clampers.forEach((fn) => fn());
           });
         }
